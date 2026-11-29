@@ -1,5 +1,16 @@
 [
   {
+    "num": 36,
+    "title": "상품 사진 누끼 공짜로 따기: rembg 설치와 모델 고르기",
+    "summary": "remove.bg 대신 내 컴퓨터에서 공짜로 누끼 따기. 무료 오픈소스 rembg 설치, 폴더째 지우는 명령 한 줄, 가게에 써도 되는 모델 고르기, 흰 바탕 판매 사진. 11/28 실제 결과",
+    "category": "로컬·무료 AI",
+    "date": "2026-11-29",
+    "url": "./guides/36/",
+    "thumb": "thumbs/36_rembg.jpg",
+    "badge": "NEW",
+    "tags": "누끼 배경 제거 배경제거 rembg 렘비지 remove.bg 리무브비지 캔바 상품 사진 판매 사진 흰 바탕 스마트스토어 무료 오픈소스 파이썬 isnet birefnet"
+  },
+  {
     "num": 35,
     "title": "한글(HWP) 근로계약서 빈칸 채우기: 클로드 코드 + kordoc",
     "summary": "클로드가 못 여는 한글(HWP) 파일을 kordoc(무료 오픈소스)으로 읽고, 노동부 표준근로계약서 빈칸을 서식 그대로 채우는 법. 그대로 붙여 넣을 부탁과 11/27 실제 결과",
@@ -7,7 +18,7 @@
     "date": "2026-11-28",
     "url": "./guides/35/",
     "thumb": "thumbs/35_hwp_contract.jpg",
-    "badge": "NEW",
+    "badge": null,
     "tags": "계약서 근로계약서 알바 단시간 표준근로계약서 노동부 한글 HWP HWPX kordoc 코독 클로드 코드 빈칸 서식 사장님"
   },
   {
