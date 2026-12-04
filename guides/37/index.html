@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F1">
+<meta name="description" content="출근 메모 12줄과 부탁 한 문장으로 알바 임금명세서 엑셀 만들기. 일한 시간, 결근한 주를 뺀 주휴수당, 법에서 꼭 적으라는 6가지, 공제 칸, 검산까지. 12/3 실제 결과">
+<title>알바 임금명세서 엑셀: 출근 메모로 주휴수당까지 · ai.onepage #37</title>
+<style>
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+
+  :root{
+    --bg:#FAF7F1;
+    --card:#FFFFFF;
+    --ink:#211E1A;
+    --muted:#7C756B;
+    --line:#EDE7DB;
+    --teal:#0F8A72;
+    --teal-dark:#0B6B59;
+    --teal-soft:#DBF2E9;
+    --red:#E0452E;
+    --red-soft:#FBE3DE;
+    --code-bg:#F4F0E8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"NotoKR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.62;word-break:keep-all;
+    font-size:15px;
+  }
+  .page{max-width:480px;margin:0 auto;padding:0 18px 40px;overflow-x:hidden}
+  a{color:var(--teal-dark);text-decoration:underline;text-decoration-color:#BFDCD3;
+    text-decoration-thickness:1px;text-underline-offset:2px}
+  code.brk{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  code{
+    font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,"NotoKR",monospace;
+    font-size:.9em;background:var(--code-bg);border:1px solid #E6DFD2;
+    border-radius:5px;padding:1px 5px;white-space:nowrap;word-break:normal;overflow-wrap:normal;
+  }
+
+  /* ── 상단 네비 ── */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 0 0;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:5px;
+    text-decoration:none;color:#5A544A;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px 6px 10px;font-size:12.5px;font-weight:700;letter-spacing:-.3px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04);
+  }
+  .back:active{transform:scale(.97)}
+  .back svg{width:12px;height:12px}
+  .num-badge{
+    font-size:11.5px;font-weight:700;letter-spacing:-.2px;
+    color:var(--teal-dark);background:var(--teal-soft);
+    border-radius:999px;padding:5px 11px;white-space:nowrap;
+  }
+
+  /* ── 히어로 ── */
+  .hero{padding:22px 2px 0}
+  .eyebrow{
+    font-size:11.5px;font-weight:700;color:var(--teal-dark);letter-spacing:-.1px;
+    display:flex;align-items:center;gap:6px;margin-bottom:9px;
+  }
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--teal);display:inline-block}
+  h1{
+    margin:0;font-size:29px;font-weight:900;line-height:1.26;letter-spacing:-1.1px;
+  }
+  .sub{
+    margin:9px 0 0;font-size:16.5px;font-weight:700;color:var(--teal-dark);
+    line-height:1.45;letter-spacing:-.5px;
+  }
+  .lede{
+    margin:12px 0 0;font-size:14px;line-height:1.68;color:#5F594F;letter-spacing:-.2px;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .pill{
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 11px;font-size:12.3px;font-weight:700;color:#3A342C;letter-spacing:-.3px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04);
+  }
+  .pill b{color:var(--teal);font-weight:900}
+  .hero-meta{
+    margin-top:12px;font-size:11.5px;color:#8A8277;letter-spacing:-.2px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  }
+  .hero-meta .dot{color:#C9C2B6}
+
+  /* ── 공통 카드 ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 16px 15px;margin-top:12px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04),0 6px 16px rgba(35,30,20,.035);
+  }
+  .card-h{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .card-h .n{
+    flex:0 0 auto;width:22px;height:22px;border-radius:7px;
+    background:var(--teal-soft);color:var(--teal-dark);
+    font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    letter-spacing:-.2px;
+  }
+  .card-h h2{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-.55px;line-height:1.35}
+  .card p{margin:0 0 9px;font-size:14px;line-height:1.68;color:#3A342C;letter-spacing:-.2px}
+  .card p:last-child{margin-bottom:0}
+  .card b,.card strong{font-weight:700;color:var(--ink)}
+  .card ul{margin:0 0 2px;padding-left:17px}
+  .card ul li{font-size:14px;line-height:1.68;color:#3A342C;margin-bottom:7px;letter-spacing:-.2px}
+  .card ul li:last-child{margin-bottom:0}
+  .card ul li::marker{color:#C9C2B6}
+
+  /* ── 섹션 타이틀(카드 밖) ── */
+  .block-title{
+    display:flex;align-items:baseline;gap:7px;margin:26px 2px 0;
+    font-size:12px;font-weight:700;color:#8A8277;letter-spacing:.02em;
+  }
+  .block-title span{color:var(--teal-dark)}
+
+  /* ── 한눈에 비교 (필요 없으면 이 블록 통째로 삭제) ── */
+  .cmp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04),0 8px 20px rgba(35,30,20,.04)}
+  .cmp h2{margin:0 0 12px;font-size:14px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:6px}
+  .cmp h2 em{font-style:normal;font-size:11px;font-weight:700;color:#8A8277;letter-spacing:-.1px}
+  .cmp-item{padding:12px 0;border-top:1px dashed #E6DFD2}
+  .cmp-item:first-of-type{border-top:0;padding-top:0}
+  .cmp-label{font-size:11.5px;font-weight:700;color:#8A8277;letter-spacing:-.2px;margin-bottom:8px}
+  .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .bar-row:last-of-type{margin-bottom:0}
+  .bar-name{flex:0 0 96px;font-size:11.6px;color:#5F594F;letter-spacing:-.3px;line-height:1.35}
+  .bar-track{flex:1 1 auto;height:9px;border-radius:999px;background:#F2EDE3;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:var(--red)}
+  .bar-fill.mild{background:#E8B7AC}
+  .bar-fill.teal{background:var(--teal)}
+  .bar-val{flex:0 0 auto;font-size:12px;font-weight:900;color:var(--ink);letter-spacing:-.3px;min-width:66px;text-align:right}
+  .bar-val small{font-size:10.5px;font-weight:700;color:#8A8277}
+  .cmp-foot{
+    margin-top:10px;font-size:11.5px;line-height:1.55;color:#6F685D;letter-spacing:-.2px;
+    background:#FBF8F2;border-radius:9px;padding:8px 10px;
+  }
+  .x-tag{
+    display:inline-block;background:var(--red-soft);color:#B33320;font-weight:900;
+    font-size:11px;border-radius:6px;padding:1.5px 6px;margin-left:4px;letter-spacing:-.1px;
+  }
+
+  /* ── 목차 ── */
+  .toc{
+    background:#FBF8F2;border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px 12px;margin-top:14px;
+  }
+  .toc h2{margin:0 0 8px;font-size:12px;font-weight:900;color:#8A8277;letter-spacing:.03em}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  .toc li{margin:0}
+  .toc a{
+    display:flex;align-items:baseline;gap:8px;
+    text-decoration:none;color:#3A342C;font-size:13.3px;letter-spacing:-.25px;
+    padding:5.5px 0;border-top:1px solid #EFE9DE;
+  }
+  .toc li:first-child a{border-top:0}
+  .toc a .i{flex:0 0 14px;font-size:11.5px;font-weight:900;color:var(--teal)}
+  .toc a .t{flex:1 1 auto}
+  .toc a .c{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#A8A093}
+
+  /* ── 코드/프롬프트 박스 ── */
+  .prompt{
+    margin:10px 0 4px;border:1px solid #E2DACB;border-radius:12px;overflow:hidden;
+    background:var(--code-bg);
+  }
+  .prompt-h{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#EDE7DA;padding:7px 9px 7px 11px;
+  }
+  .prompt-h .lbl{
+    font-size:11px;font-weight:700;color:#6F685D;letter-spacing:-.2px;
+    display:flex;align-items:center;gap:5px;min-width:0;
+  }
+  .prompt-h .lbl svg{width:12px;height:12px;flex:0 0 auto;color:#8A8277}
+  .copy-btn{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--card);border:1px solid #DCD3C4;border-radius:7px;
+    padding:4px 9px;font-size:11.5px;font-weight:700;color:#3A342C;letter-spacing:-.2px;
+    line-height:1;white-space:nowrap;transition:background .15s,color .15s,border-color .15s;
+  }
+  .copy-btn svg{width:11px;height:11px}
+  .copy-btn:active{transform:scale(.96)}
+  .copy-btn.done{background:var(--teal);border-color:var(--teal);color:#fff}
+  .prompt pre{
+    margin:0;padding:11px 12px 12px;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,"NotoKR",monospace;
+    font-size:12px;line-height:1.62;color:#2A2620;white-space:pre-wrap;word-break:break-word;
+  }
+
+  /* ── 단계 목록 ── */
+  .steps{list-style:none;margin:2px 0 0;padding:0;counter-reset:s}
+  .steps li{
+    position:relative;padding-left:26px;margin-bottom:10px;
+    font-size:14px;line-height:1.66;color:#3A342C;letter-spacing:-.2px;
+  }
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:1px;
+    width:18px;height:18px;border-radius:50%;
+    background:#F4F0E8;border:1px solid #E6DFD2;color:#6F685D;
+    font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    line-height:1;
+  }
+
+  .steps li .os{display:block;margin-top:3px}
+  .sources li{margin-bottom:9px}
+  .src-meta{display:block;margin-top:1px;font-size:11.5px;line-height:1.5;color:#A8A093;letter-spacing:-.1px}
+  .ok{
+    margin:11px 0 2px;background:var(--teal-soft);border-radius:10px;padding:9px 11px;
+    font-size:13px;line-height:1.6;color:#0A4F42;letter-spacing:-.2px;
+  }
+  .ok b{color:#0A4F42}
+  .ok .tag{
+    display:inline-block;font-size:10.5px;font-weight:900;background:var(--teal);color:#fff;
+    border-radius:5px;padding:1.5px 6px;margin-right:5px;letter-spacing:-.1px;vertical-align:1px;
+  }
+  .note{
+    margin:10px 0 2px;background:#FBF8F2;border-left:3px solid #E6DFD2;border-radius:0 9px 9px 0;
+    padding:9px 11px;font-size:12.8px;line-height:1.62;color:#5F594F;letter-spacing:-.2px;
+  }
+
+  /* ── 준비물 표: 모바일에서는 행마다 3칸을 세로로 쌓아 390px 가로 넘침을 막는다 ── */
+  .tbl{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:13px;table-layout:fixed}
+  .tbl thead{display:none}
+  .tbl tr{display:block;border-top:1px solid var(--line);padding:10px 0}
+  .tbl tr:first-child{border-top:0;padding-top:2px}
+  .tbl td{display:block;padding:0;font-size:13px;line-height:1.6;color:#3A342C;letter-spacing:-.2px}
+  .tbl td[data-l="준비물"]{font-weight:700;color:var(--ink);font-size:13.6px;margin-bottom:3px}
+  .tbl td[data-l="왜 필요해요?"]{margin-bottom:4px}
+  .tbl td[data-l="왜 필요해요?"]::before{
+    content:"왜 ";font-weight:700;color:#A8A093;font-size:11.5px;
+  }
+  .tbl td[data-l="어디서 받아요?"]::before{
+    content:"받는 곳 ";font-weight:700;color:var(--teal-dark);font-size:11.5px;
+  }
+  .tbl td[data-l="어디서 받아요?"]{color:#4E483E;font-size:12.6px}
+
+  /* ── 측정 결과 막대 (숫자 비교 시각화) ── */
+  .measure{margin:14px 0 0 !important;line-height:1.45}
+  .measure b{display:block;font-size:14px;margin-bottom:2px}
+  .measure span{display:block;font-weight:400;color:#8A8277;font-size:11.8px;letter-spacing:-.2px}
+  .gain{list-style:none;margin:10px 0 0;padding:0}
+  .gain li{border-top:1px solid var(--line);padding:9px 0}
+  .gain li:first-child{border-top:0;padding-top:2px}
+  .gain .g-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .gain .g-cmd{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.25px;line-height:1.4}
+  .gain .g-cut{
+    flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--teal-dark);
+    background:var(--teal-soft);border-radius:6px;padding:2px 6px;letter-spacing:-.2px;
+  }
+  .gain .g-cut.low{color:#8A5A12;background:#FBEFD8}
+  .gain .g-num{margin-top:3px;font-size:11.8px;color:#6F685D;letter-spacing:-.2px}
+  .gain .g-num b{color:var(--ink);font-weight:900}
+  .gain .g-bar{margin-top:6px;height:6px;border-radius:999px;background:#F2EDE3;overflow:hidden}
+  .gain .g-bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+
+  /* ── 꼭 알아 둘 점 체크리스트 ── */
+  .checks{list-style:none;margin:0;padding:0}
+  .checks li{
+    position:relative;padding-left:22px;margin-bottom:11px;
+    font-size:13.6px;line-height:1.66;color:#3A342C;letter-spacing:-.2px;
+  }
+  .checks li:last-child{margin-bottom:0}
+  .checks li::before{
+    content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:3px;
+    background:var(--red-soft);border:1px solid #F0C9C1;
+  }
+
+  /* ── PDF 다운로드 카드 ── */
+  .pdf-card{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px;box-shadow:0 1px 2px rgba(35,30,20,.05),0 10px 24px rgba(35,30,20,.05);
+  }
+  .pdf-top{display:flex;align-items:center;gap:10px}
+  .pdf-badge{
+    flex:0 0 auto;width:40px;height:46px;border-radius:7px;background:var(--red);
+    color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.04em;
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;
+    position:relative;box-shadow:0 3px 8px rgba(224,69,46,.28);
+  }
+  .pdf-badge::before{
+    content:"";position:absolute;top:0;right:0;
+    border-width:0 11px 11px 0;border-style:solid;
+    border-color:transparent #FAF7F1 transparent transparent;
+  }
+  .pdf-tt{flex:1 1 auto;min-width:0}
+  .pdf-tt strong{display:block;font-size:14.8px;font-weight:900;letter-spacing:-.45px;line-height:1.35}
+  .pdf-tt span{display:block;margin-top:2px;font-size:11.8px;color:#8A8277;letter-spacing:-.2px}
+  .pdf-cta{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:13px;text-decoration:none;
+    background:var(--ink);color:#fff;border-radius:11px;
+    padding:12px 14px;font-size:14px;font-weight:900;letter-spacing:-.4px;
+    box-shadow:0 3px 10px rgba(33,30,26,.16);
+  }
+  .pdf-cta:active{transform:scale(.99)}
+  .pdf-cta svg{width:15px;height:15px}
+  .pdf-fine{margin:9px 2px 0;font-size:11.3px;line-height:1.55;color:#A8A093;letter-spacing:-.1px;text-align:center}
+
+  /* ── 푸터 ── */
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--line);text-align:center;
+  }
+  .foot-name{font-size:14px;font-weight:900;letter-spacing:-.4px}
+  .foot-name b{color:var(--teal-dark)}
+  .foot-desc{margin:5px auto 0;max-width:300px;font-size:11.5px;line-height:1.65;color:#8A8277;letter-spacing:-.2px}
+  .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:11px}
+  .foot-links a{
+    text-decoration:none;font-size:11.5px;font-weight:700;color:#5A544A;letter-spacing:-.2px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+  }
+  .foot-copy{margin-top:14px;font-size:10.5px;color:#B3ABA0;line-height:1.7;letter-spacing:-.1px}
+
+  /* ── 토스트 ── */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    background:#211E1A;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
+    padding:9px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(33,30,26,.28);
+    opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;
+    white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:520px){
+    body{font-size:15.5px}
+    .page{padding:0 22px 56px}
+    h1{font-size:33px}
+  }
+  /* 인쇄로 뽑아도 깨지지 않게 */
+  @media print{
+    body{background:#fff}
+    .topbar .back,.pdf-card,#toast{display:none}
+    .card,.cmp,.toc{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="topbar">
+    <a class="back" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>전체 가이드</a>
+    <span class="num-badge">#37 · 12월 4일</span>
+  </nav>
+  <header class="hero">
+    <div class="eyebrow"><i></i>클로드 코드</div>
+    <h1>알바 임금명세서 엑셀:<br>출근 메모로 주휴수당까지</h1>
+    <p class="sub">출근 기록 메모를 붙이고 한 문장으로 부탁하면, 일한 시간·주휴수당·임금명세서까지 수식으로 계산되는 엑셀이 나와요. 결근한 주 빼는 법, 법에서 꼭 적으라는 6가지, 검산까지</p>
+    <p class="lede">알바 출근 기록 <b>12줄</b>을 클로드 코드에 붙이고 한 문장으로 부탁했더니, <b>출근기록·임금명세서 두 장짜리 엑셀</b>이 나왔어요. 아파서 하루 빠진 주는 주휴수당에서 빠지고, 지급 총액은 <b>792,576원</b>. 계산이 전부 수식이라 빠진 날을 채우면 바로 다시 계산돼요. 단, 4대보험과 세금은 계산하지 않아요. 그 칸은 직접 넣어야 해요.</p>
+    <div class="pills"><span class="pill"><b>12줄</b> 출근 메모</span><span class="pill"><b>792,576원</b> 지급 총액</span><span class="pill"><b>12/3</b> 직접 만든 결과</span></div>
+    <div class="hero-meta"><span>2026년 12월 3일 확인</span><span class="dot">·</span><span>클로드 코드(프로 요금제부터) + 엑셀(xlsx) 스킬, 또는 클로드 앱에서 파일 만들기 켜기 · 엑셀이나 구글 시트로 열기</span><span class="dot">·</span><span>결과는 .xlsx 파일 · 계산은 엑셀 수식 · 4대보험·세금은 계산 안 함</span></div>
+  </header>
+  <section class="cmp"><h2>한눈에 비교 <em>12/3 같은 엑셀에서 11/12 칸만 채워 다시 계산한 값</em></h2><div class="cmp-item"><div class="cmp-label">주휴수당</div><div class="bar-row"><div class="bar-name">다 나왔을 때(4주)</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">148,608원</div></div><div class="bar-row"><div class="bar-name">하루 결근(3주)</div><div class="bar-track"><div class="bar-fill teal" style="width:75%"></div></div><div class="bar-val">111,456원</div></div><div class="cmp-foot">주휴 1주 치 = 3.6시간 × 10,320원 = 37,152원</div></div><div class="cmp-item"><div class="cmp-label">지급 총액</div><div class="bar-row"><div class="bar-name">다 나왔을 때</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">891,648원</div></div><div class="bar-row"><div class="bar-name">하루 결근</div><div class="bar-track"><div class="bar-fill teal" style="width:89%"></div></div><div class="bar-val">792,576원</div></div><div class="cmp-foot">결근한 날 6시간 임금 61,920원 + 그 주 주휴 37,152원 차이 <span class="x-tag">공제 전 금액</span></div></div></section>
+  <nav class="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#s0"><span class="i">0</span><span class="t">무엇이 나오나요?</span><span class="c">개요</span></a></li><li><a href="#s1"><span class="i">1</span><span class="t">1단계 메모</span><span class="c">5분</span></a></li><li><a href="#s2"><span class="i">2</span><span class="t">2단계 부탁</span><span class="c">한 문장</span></a></li><li><a href="#s3"><span class="i">3</span><span class="t">3단계 주휴수당</span><span class="c">결근한 주</span></a></li><li><a href="#s4"><span class="i">4</span><span class="t">4단계 6가지</span><span class="c">임금명세서</span></a></li><li><a href="#s5"><span class="i">5</span><span class="t">5단계 검산</span><span class="c">계산기로</span></a></li><li><a href="#s6"><span class="i">6</span><span class="t">꼭 알아 둘 점</span><span class="c">주의</span></a></li></ol></nav>
+  <div class="block-title"><span>STEP 00</span> 먼저 이것만</div><article class="card" id="s0"><div class="card-h"><span class="n">0</span><h2>무엇이 나오나요?</h2></div><p>출근 기록 메모를 주면 클로드가 <b>엑셀 파일 하나에 시트 두 장</b>을 만들어요.</p><ul><li><b>출근기록</b> 시트: 날짜·출근·퇴근·휴게 시간을 넣으면 하루 일한 시간이 계산되고, 주마다 개근했는지와 주휴수당이 나와요</li><li><b>임금명세서</b> 시트: 기본급, 주휴수당, 지급 총액, 계산 방법, 공제 칸(국민연금·건강보험·장기요양보험·고용보험·소득세·지방소득세), 실지급액</li><li>계산은 전부 <b>수식</b>이에요. 노란 칸(입력칸)만 고치면 나머지가 다시 계산돼요</li></ul><div class="ok"><span class="tag">핵심</span>4대보험과 세금은 <b>계산하지 않아요</b>. 공제 칸은 비워 둔 입력칸이라, 보험료 고지서나 국세청 간이세액표에 나온 금액을 직접 넣어야 해요.</div><div class="note">이 가이드의 결과는 클로드 코드(프로 요금제부터)와 엑셀(xlsx) 스킬로 만들었어요. 클로드 앱(무료 포함)도 설정에서 파일 만들기를 켜면 엑셀 파일을 만들 수 있다고 공식 도움말에 나와 있어요. 앱으로는 직접 해 보지 않았어요.</div></article><div class="block-title"><span>STEP 01</span> 1단계</div><article class="card" id="s1"><div class="card-h"><span class="n">1</span><h2>출근 메모 정리하기</h2></div><p>메모는 아래처럼 <b>한 줄에 하루</b>씩 적어요. 맨 위에 이름, 시급, 계약한 요일·시간을 쓰고, 빠진 날은 이유를 적어요.</p><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>메모 예시(영상에 쓴 것, 인물은 지어낸 예시)</span><button class="copy-btn" type="button" data-copy="p-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-1">[11월 알바 출근 기록] 김알바 / 시급 10,320원
+계약: 화·목·토 10:00~16:30 (휴게 30분)
+11/3(화) 10:00~16:30
+11/5(목) 10:00~16:30
+11/7(토) 10:00~16:30
+11/10(화) 10:00~16:30
+11/12(목) 아파서 결근
+11/14(토) 10:00~16:30
+11/17(화) 10:00~16:30
+11/19(목) 10:00~16:30
+11/21(토) 10:00~16:30
+11/24(화) 10:00~16:30
+11/26(목) 10:00~16:30
+11/28(토) 10:00~16:30
+급여일 12/10</pre></div><ol class="steps"><li><b>계약 줄</b>이 중요해요. 주휴수당은 '계약한 날(소정근로일)을 다 나왔는지'로 정해져서, 계약 요일과 시간이 있어야 계산돼요.</li><li>시급은 2026년 최저임금 <b>10,320원</b> 이상이어야 해요(고용노동부 고시).</li><li>실제 이름·생년월일은 결과 파일에서 직접 넣어도 돼요. 메모에는 이름만 써도 충분해요.</li></ol></article><div class="block-title"><span>STEP 02</span> 2단계</div><article class="card" id="s2"><div class="card-h"><span class="n">2</span><h2>한 문장으로 부탁하기</h2></div><div class="note">엑셀(xlsx) 스킬은 Anthropic이 만든 공식 스킬이에요. 클로드 계정으로 쓰는 클로드 코드에는 같이 들어와 있을 수 있고, 없으면 아래 두 줄을 한 줄씩 넣어 깔아요(github.com/anthropics/skills 공식 안내, 12/3 확인).</div><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에: 엑셀 스킬이 없을 때(한 줄씩)</span><button class="copy-btn" type="button" data-copy="p-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-2">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</pre></div><p>클로드 코드에 메모를 붙여 넣고, 아래 부탁을 이어서 넣어요. 영상에서 쓴 문장 그대로예요.</p><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에: 메모 붙인 뒤 이어서</span><button class="copy-btn" type="button" data-copy="p-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-3">이 출근 메모로 11월 임금명세서 엑셀 만들어 줘. 주휴수당도 계산하고, 법에서 꼭 적으라는 항목 빠지지 않게.</pre></div><p>더 정확하게 받고 싶으면 아래처럼 조건을 붙여요.</p><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에: 조건을 더 붙인 부탁</span><button class="copy-btn" type="button" data-copy="p-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-4">이 출근 메모로 11월 임금명세서 엑셀 만들어 줘.
+- 시트는 '출근기록'과 '임금명세서' 두 장
+- 계산은 전부 엑셀 수식으로, 숫자를 박아 넣지 말고
+- 하루 일한 시간은 휴게 시간을 빼서 계산
+- 주휴수당은 계약한 날을 다 나온 주에만, 1주 소정근로시간 ÷ 40 × 8시간 × 시급
+- 4대보험·세금 칸은 비워 둔 입력칸으로
+- 임금명세서에 법에서 적으라는 6가지가 들어갔는지 표로 확인해 줘</pre></div><ol class="steps"><li>클로드 앱으로 할 때는 먼저 <b>설정 › Capabilities</b>에서 <b>Code execution and file creation</b>(파일 만들기)을 켜요. 그다음 같은 메모와 부탁을 넣어요.</li><li>만들어진 파일을 내려받아 엑셀이나 구글 시트로 열어요.</li><li><b>이렇게 보이면 성공:</b> 시트 두 장이 있고, 일한 시간 칸을 눌렀을 때 숫자가 아니라 수식(예: <code>=IF(C11="",0,(D11-C11)*24-E11/60)</code>)이 보이면 잘 만들어진 거예요.</li></ol></article><div class="block-title"><span>STEP 03</span> 3단계</div><article class="card" id="s3"><div class="card-h"><span class="n">3</span><h2>주휴수당 확인하기</h2></div><p>주휴수당은 <b>계약한 날을 다 나온 주</b>에만 붙어요(근로기준법 제55조 제1항, 시행령 제30조 제1항). 4주 평균 1주 소정근로시간이 <b>15시간 미만</b>이면 주휴수당이 없어요(근로기준법 제18조 제3항).</p><ul><li>1주 소정근로시간: 화·목·토 3일 × 6시간 = <b>18시간</b></li><li>주휴 시간: 18시간 ÷ 40 × 8 = <b>3.6시간</b></li><li>주휴 1주 치: 3.6시간 × 10,320원 = <b>37,152원</b></li><li>11/12(목)에 아파서 빠진 <b>2주차는 0원</b>, 나머지 3주 치 = <b>111,456원</b></li></ul><div class="note">'18 ÷ 40 × 8'은 시행령 별표2의 단시간근로자 1일 소정근로시간 계산(4주 소정근로시간 72시간 ÷ 통상 근로자 4주 소정근로일 20일 = 3.6시간)과 같은 값이에요. 통상 근로자가 주 5일·하루 8시간인 사업장을 기준으로 했어요.</div><div class="ok"><span class="tag">핵심</span>빠진 날을 채우면 수식이 바로 다시 계산해요. 11/12 칸에 10:00~16:30을 넣었더니 주휴 4주 치 <b>148,608원</b>, 지급 총액 <b>891,648원</b>으로 바뀌었어요.</div></article><div class="block-title"><span>STEP 04</span> 4단계</div><article class="card" id="s4"><div class="card-h"><span class="n">4</span><h2>법에서 꼭 적으라는 6가지</h2></div><p>임금을 줄 때는 임금명세서를 <b>서면(전자문서 포함)</b>으로 줘야 해요(근로기준법 제48조 제2항). 적을 것은 시행령 제27조의2에 나온 6가지예요.</p><ul class="checks"><li>근로자를 특정할 수 있는 정보(이름, 생년월일, 사원번호 등)</li><li>임금지급일</li><li>임금 총액</li><li>기본급, 각종 수당, 상여금, 성과금 등 임금 항목별 금액</li><li>출근일수·시간에 따라 달라지는 금액의 계산 방법(시급 × 시간 같은 식, 연장·야간·휴일근로는 그 시간 수까지)</li><li>임금 일부를 공제했다면 공제 항목별 금액과 총액</li></ul><div class="ok"><span class="tag">핵심</span>명세서를 주지 않거나 적을 것을 빠뜨리면 <b>과태료 500만 원 이하</b>예요(근로기준법 제116조 제2항). 결과 파일은 이 6가지 칸이 다 있는지 한 번 더 봐요.</div></article><div class="block-title"><span>STEP 05</span> 5단계</div><article class="card" id="s5"><div class="card-h"><span class="n">5</span><h2>공제 칸 채우고 검산하기</h2></div><ol class="steps"><li>임금명세서 시트의 노란 공제 칸에 4대보험료와 소득세·지방소득세를 넣어요. 금액은 보험료 고지서, 국세청 간이세액표에서 확인해요.</li><li>넣으면 실지급액이 자동으로 다시 계산돼요.</li><li>아래 세 줄을 계산기로 직접 맞춰 봐요.</li></ol><ul><li>기본급: 10,320 × 66 = <b>681,120</b></li><li>주휴수당 1주: 10,320 × 3.6 = <b>37,152</b></li><li>지급 총액: 681,120 + 111,456 = <b>792,576</b></li></ul><div class="ok"><span class="tag">핵심</span>처음 만든 파일에선 <b>주휴 칸이 0원</b>이었어요. '1주 소정근로시간' 수식이 빈 칸끼리 곱하고 있었거든요(<code>=B5*B6</code>). <code>=C5*C6</code>(3일 × 6시간)으로 고친 뒤 18시간, 37,152원이 맞게 나왔어요. AI가 만든 숫자는 꼭 직접 맞춰 봐요.</div><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에: 검산 부탁</span><button class="copy-btn" type="button" data-copy="p-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-5">이 엑셀의 수식을 처음부터 끝까지 검산해 줘. 빈 칸을 가리키는 수식, 0으로 나오는 칸, 손으로 계산한 값과 다른 칸이 있으면 셀 주소와 함께 알려 주고 고쳐 줘.</pre></div></article><div class="block-title"><span>STEP 06</span> 주의</div><article class="card" id="s6"><div class="card-h"><span class="n">6</span><h2>꼭 알아 둘 점</h2></div><ul class="checks"><li>이 가이드는 <b>노무 상담이 아니에요</b>. 계약 조건이 다르거나(연장·야간·휴일 근무, 5인 이상 사업장 가산수당 등) 애매하면 고용노동부 상담센터(국번 없이 1350)나 노무사에게 확인해요.</li><li>4대보험과 세금은 <b>계산하지 않아요</b>. 공제 칸은 직접 넣어요.</li><li>주휴 시간 3.6시간은 통상 근로자가 주 40시간(주 5일·하루 8시간)인 사업장 기준이에요.</li><li>클로드 코드는 <b>프로 요금제부터</b> 쓸 수 있어요. 클로드 앱의 파일 만들기는 공식 도움말 기준이고, 앱으로는 직접 해 보지 않았어요.</li><li>예시의 김알바와 출근 기록은 지어낸 것이고, 시급은 2026년 최저임금이에요. 실제 직원 이름·생년월일을 넣은 파일은 공유하지 않아요.</li></ul></article>
+  <article class="card" id="src"><div class="card-h"><span class="n">↗</span><h2>출처</h2></div>
+    <ul class="sources"><li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 (국가법령정보센터)</a><span class="src-meta">2026년 12월 3일 확인(제18조 제3항, 제48조 제2항, 제55조 제1항, 제116조 제2항, 2026.10.8. 시행 현행)</span></li><li><a href="https://www.law.go.kr/법령/근로기준법시행령" target="_blank" rel="noopener">근로기준법 시행령 (국가법령정보센터)</a><span class="src-meta">2026년 12월 3일 확인(제27조의2 임금명세서 기재사항, 제30조 제1항 주휴, 별표2 단시간근로자)</span></li><li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 고시 제2025-47호 (2026년 적용 최저임금)</a><span class="src-meta">2026년 12월 3일 확인(시간급 10,320원)</span></li><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">클로드 도움말: 파일 만들기</a><span class="src-meta">2026년 12월 3일 확인(Free, Pro, Max, and Ultra plans: Settings > Capabilities)</span></li><li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Anthropic 공식 스킬 저장소 (anthropics/skills)</a><span class="src-meta">2026년 12월 3일 확인(document-skills 설치 명령, Apache 2.0)</span></li></ul>
+    <div class="note">엑셀은 12월 3일 클로드 코드에서 실제로 만든 결과예요. 예시 인물·출근 기록은 지어낸 것이에요.</div>
+  </article>
+  <section class="pdf-card">
+    <div class="pdf-top"><div class="pdf-badge">PDF</div><div class="pdf-tt"><strong>이 가이드 PDF로 다운받기</strong><span>A4 4쪽 · 저장해 두고 따라 하세요</span></div></div>
+    <a class="pdf-cta" href="guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8v10.4"/><path d="M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.6 19.4h14.8"/></svg>다운받기</a>
+    <p class="pdf-fine">인쇄해서 책상에 두고 봐도 되게 만들었어요. 폰에서 열어도 글씨가 깨지지 않아요.</p>
+  </section>
+  <footer>
+    <div class="foot-name"><b>@ai.onepage</b></div>
+    <p class="foot-desc">누구나 따라 하는 AI 툴 사용법. 보고 바로 따라만 하면 돼요. 새 가이드는 인스타와 허브에 올라와요.</p>
+    <div class="foot-links"><a href="../../">전체 가이드 허브</a><a href="https://instagram.com/ai.onepage" target="_blank" rel="noopener">인스타 @ai.onepage</a></div>
+    <p class="foot-copy">#37 · 알바 임금명세서 엑셀: 출근 메모로 주휴수당까지 · 12월 4일<br>국가법령정보센터의 근로기준법·같은 법 시행령, 고용노동부 2026년 최저임금 고시, 클로드 파일 만들기 도움말(2026년 12월 3일 확인)과 같은 날 직접 만든 엑셀로 썼어요.</p>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite">복사됐어요 ✓</div>
+
+<script>
+/* 복사 버튼: navigator.clipboard → 실패하면 textarea + execCommand (인스타 인앱 웹뷰 대응).
+   이 스크립트는 손대지 않는다. 버튼은 .copy-btn, 대상은 data-copy="pre의 id". */
+(function(){
+  var timers = new WeakMap();
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); },
+        function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById(btn.getAttribute('data-copy'));
+      if (!box) return;
+      var text = box.innerText.replace(/\u00a0/g, ' ').trim();
+      var label = btn.querySelector('.copy-label');
+      copyText(text, function(ok){
+        if (ok) {
+          btn.classList.add('done');
+          if (label) label.textContent = '복사됨 ✓';
+        }
+        showToast(ok ? '복사됐어요 ✓' : '복사하지 못했어요');
+        clearTimeout(timers.get(btn));
+        timers.set(btn, setTimeout(function(){
+          btn.classList.remove('done');
+          if (label) label.textContent = '복사';
+        }, 2200));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
