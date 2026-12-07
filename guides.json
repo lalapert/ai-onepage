@@ -1,5 +1,16 @@
 [
   {
+    "num": 40,
+    "title": "디자인 스킬로 포스터 만들기: 한글 글꼴 확인법까지",
+    "summary": "클로드 공식 예시 스킬 canvas-design으로 송년회 공지 포스터 만들기. 켜는 법, 부탁 문장, 스킬 글꼴 29가지엔 한글이 없으니 한글 글꼴 확인하기. 12/4 실제 결과 비교",
+    "category": "클로드 코드",
+    "date": "2026-12-07",
+    "url": "./guides/40/",
+    "thumb": "thumbs/40_poster.jpg",
+    "badge": "NEW",
+    "tags": "포스터 디자인 canvas-design 캔버스 송년회 스킬 공식스킬 한글 글꼴 폰트 PNG PDF 공지 연말 초대장"
+  },
+  {
     "num": 39,
     "title": "한글표 엑셀로 옮기기: 문장 속 숫자까지 꺼내고 검산까지",
     "summary": "한글(HWP·HWPX) 보도자료 속 숫자를 kordoc과 클로드 코드로 엑셀로 옮기기. 문장 속 숫자 꺼내기, '11조'·'△' 바꾸기, 증감 수식, 검산 칸, 신설만 보기. 12/4 실제 결과",
@@ -7,7 +18,7 @@
     "date": "2026-12-06",
     "url": "./guides/39/",
     "thumb": "thumbs/39_hwp_excel.jpg",
-    "badge": "NEW",
+    "badge": null,
     "tags": "한글표 한글 HWP HWPX 엑셀 kordoc 코독 보도자료 예산 검산 수식 공공기관 노동부 표 변환"
   },
   {
