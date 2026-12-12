@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F1">
+<meta name="description" content="보조금 카드 내역 엑셀로 한글 정산보고서 서식 채우기. 클로드 코드 + kordoc으로 129칸, 취소 건 빼기, 집행률 계산, 검산까지 12/10 실제 결과와 줄이 모자랄 때 묶는 법">
+<title>엑셀 숫자로 한글 정산보고서 채우기 · ai.onepage #42</title>
+<style>
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+
+  :root{
+    --bg:#FAF7F1;
+    --card:#FFFFFF;
+    --ink:#211E1A;
+    --muted:#7C756B;
+    --line:#EDE7DB;
+    --teal:#0F8A72;
+    --teal-dark:#0B6B59;
+    --teal-soft:#DBF2E9;
+    --red:#E0452E;
+    --red-soft:#FBE3DE;
+    --code-bg:#F4F0E8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"NotoKR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.62;word-break:keep-all;
+    font-size:15px;
+  }
+  .page{max-width:480px;margin:0 auto;padding:0 18px 40px;overflow-x:hidden}
+  a{color:var(--teal-dark);text-decoration:underline;text-decoration-color:#BFDCD3;
+    text-decoration-thickness:1px;text-underline-offset:2px}
+  code.brk{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  code{
+    font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,"NotoKR",monospace;
+    font-size:.9em;background:var(--code-bg);border:1px solid #E6DFD2;
+    border-radius:5px;padding:1px 5px;white-space:nowrap;word-break:normal;overflow-wrap:normal;
+  }
+
+  /* ── 상단 네비 ── */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 0 0;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:5px;
+    text-decoration:none;color:#5A544A;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px 6px 10px;font-size:12.5px;font-weight:700;letter-spacing:-.3px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04);
+  }
+  .back:active{transform:scale(.97)}
+  .back svg{width:12px;height:12px}
+  .num-badge{
+    font-size:11.5px;font-weight:700;letter-spacing:-.2px;
+    color:var(--teal-dark);background:var(--teal-soft);
+    border-radius:999px;padding:5px 11px;white-space:nowrap;
+  }
+
+  /* ── 히어로 ── */
+  .hero{padding:22px 2px 0}
+  .eyebrow{
+    font-size:11.5px;font-weight:700;color:var(--teal-dark);letter-spacing:-.1px;
+    display:flex;align-items:center;gap:6px;margin-bottom:9px;
+  }
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--teal);display:inline-block}
+  h1{
+    margin:0;font-size:29px;font-weight:900;line-height:1.26;letter-spacing:-1.1px;
+  }
+  .sub{
+    margin:9px 0 0;font-size:16.5px;font-weight:700;color:var(--teal-dark);
+    line-height:1.45;letter-spacing:-.5px;
+  }
+  .lede{
+    margin:12px 0 0;font-size:14px;line-height:1.68;color:#5F594F;letter-spacing:-.2px;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .pill{
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 11px;font-size:12.3px;font-weight:700;color:#3A342C;letter-spacing:-.3px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04);
+  }
+  .pill b{color:var(--teal);font-weight:900}
+  .hero-meta{
+    margin-top:12px;font-size:11.5px;color:#8A8277;letter-spacing:-.2px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  }
+  .hero-meta .dot{color:#C9C2B6}
+
+  /* ── 공통 카드 ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 16px 15px;margin-top:12px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04),0 6px 16px rgba(35,30,20,.035);
+  }
+  .card-h{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .card-h .n{
+    flex:0 0 auto;width:22px;height:22px;border-radius:7px;
+    background:var(--teal-soft);color:var(--teal-dark);
+    font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    letter-spacing:-.2px;
+  }
+  .card-h h2{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-.55px;line-height:1.35}
+  .card p{margin:0 0 9px;font-size:14px;line-height:1.68;color:#3A342C;letter-spacing:-.2px}
+  .card p:last-child{margin-bottom:0}
+  .card b,.card strong{font-weight:700;color:var(--ink)}
+  .card ul{margin:0 0 2px;padding-left:17px}
+  .card ul li{font-size:14px;line-height:1.68;color:#3A342C;margin-bottom:7px;letter-spacing:-.2px}
+  .card ul li:last-child{margin-bottom:0}
+  .card ul li::marker{color:#C9C2B6}
+
+  /* ── 섹션 타이틀(카드 밖) ── */
+  .block-title{
+    display:flex;align-items:baseline;gap:7px;margin:26px 2px 0;
+    font-size:12px;font-weight:700;color:#8A8277;letter-spacing:.02em;
+  }
+  .block-title span{color:var(--teal-dark)}
+
+  /* ── 한눈에 비교 (필요 없으면 이 블록 통째로 삭제) ── */
+  .cmp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04),0 8px 20px rgba(35,30,20,.04)}
+  .cmp h2{margin:0 0 12px;font-size:14px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:6px}
+  .cmp h2 em{font-style:normal;font-size:11px;font-weight:700;color:#8A8277;letter-spacing:-.1px}
+  .cmp-item{padding:12px 0;border-top:1px dashed #E6DFD2}
+  .cmp-item:first-of-type{border-top:0;padding-top:0}
+  .cmp-label{font-size:11.5px;font-weight:700;color:#8A8277;letter-spacing:-.2px;margin-bottom:8px}
+  .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .bar-row:last-of-type{margin-bottom:0}
+  .bar-name{flex:0 0 96px;font-size:11.6px;color:#5F594F;letter-spacing:-.3px;line-height:1.35}
+  .bar-track{flex:1 1 auto;height:9px;border-radius:999px;background:#F2EDE3;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:var(--red)}
+  .bar-fill.mild{background:#E8B7AC}
+  .bar-fill.teal{background:var(--teal)}
+  .bar-val{flex:0 0 auto;font-size:12px;font-weight:900;color:var(--ink);letter-spacing:-.3px;min-width:66px;text-align:right}
+  .bar-val small{font-size:10.5px;font-weight:700;color:#8A8277}
+  .cmp-foot{
+    margin-top:10px;font-size:11.5px;line-height:1.55;color:#6F685D;letter-spacing:-.2px;
+    background:#FBF8F2;border-radius:9px;padding:8px 10px;
+  }
+  .x-tag{
+    display:inline-block;background:var(--red-soft);color:#B33320;font-weight:900;
+    font-size:11px;border-radius:6px;padding:1.5px 6px;margin-left:4px;letter-spacing:-.1px;
+  }
+
+  /* ── 목차 ── */
+  .toc{
+    background:#FBF8F2;border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px 12px;margin-top:14px;
+  }
+  .toc h2{margin:0 0 8px;font-size:12px;font-weight:900;color:#8A8277;letter-spacing:.03em}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  .toc li{margin:0}
+  .toc a{
+    display:flex;align-items:baseline;gap:8px;
+    text-decoration:none;color:#3A342C;font-size:13.3px;letter-spacing:-.25px;
+    padding:5.5px 0;border-top:1px solid #EFE9DE;
+  }
+  .toc li:first-child a{border-top:0}
+  .toc a .i{flex:0 0 14px;font-size:11.5px;font-weight:900;color:var(--teal)}
+  .toc a .t{flex:1 1 auto}
+  .toc a .c{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#A8A093}
+
+  /* ── 코드/프롬프트 박스 ── */
+  .prompt{
+    margin:10px 0 4px;border:1px solid #E2DACB;border-radius:12px;overflow:hidden;
+    background:var(--code-bg);
+  }
+  .prompt-h{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#EDE7DA;padding:7px 9px 7px 11px;
+  }
+  .prompt-h .lbl{
+    font-size:11px;font-weight:700;color:#6F685D;letter-spacing:-.2px;
+    display:flex;align-items:center;gap:5px;min-width:0;
+  }
+  .prompt-h .lbl svg{width:12px;height:12px;flex:0 0 auto;color:#8A8277}
+  .copy-btn{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--card);border:1px solid #DCD3C4;border-radius:7px;
+    padding:4px 9px;font-size:11.5px;font-weight:700;color:#3A342C;letter-spacing:-.2px;
+    line-height:1;white-space:nowrap;transition:background .15s,color .15s,border-color .15s;
+  }
+  .copy-btn svg{width:11px;height:11px}
+  .copy-btn:active{transform:scale(.96)}
+  .copy-btn.done{background:var(--teal);border-color:var(--teal);color:#fff}
+  .prompt pre{
+    margin:0;padding:11px 12px 12px;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,"NotoKR",monospace;
+    font-size:12px;line-height:1.62;color:#2A2620;white-space:pre-wrap;word-break:break-word;
+  }
+
+  /* ── 단계 목록 ── */
+  .steps{list-style:none;margin:2px 0 0;padding:0;counter-reset:s}
+  .steps li{
+    position:relative;padding-left:26px;margin-bottom:10px;
+    font-size:14px;line-height:1.66;color:#3A342C;letter-spacing:-.2px;
+  }
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:1px;
+    width:18px;height:18px;border-radius:50%;
+    background:#F4F0E8;border:1px solid #E6DFD2;color:#6F685D;
+    font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    line-height:1;
+  }
+
+  .steps li .os{display:block;margin-top:3px}
+  .sources li{margin-bottom:9px}
+  .src-meta{display:block;margin-top:1px;font-size:11.5px;line-height:1.5;color:#A8A093;letter-spacing:-.1px}
+  .ok{
+    margin:11px 0 2px;background:var(--teal-soft);border-radius:10px;padding:9px 11px;
+    font-size:13px;line-height:1.6;color:#0A4F42;letter-spacing:-.2px;
+  }
+  .ok b{color:#0A4F42}
+  .ok .tag{
+    display:inline-block;font-size:10.5px;font-weight:900;background:var(--teal);color:#fff;
+    border-radius:5px;padding:1.5px 6px;margin-right:5px;letter-spacing:-.1px;vertical-align:1px;
+  }
+  .note{
+    margin:10px 0 2px;background:#FBF8F2;border-left:3px solid #E6DFD2;border-radius:0 9px 9px 0;
+    padding:9px 11px;font-size:12.8px;line-height:1.62;color:#5F594F;letter-spacing:-.2px;
+  }
+
+  /* ── 준비물 표: 모바일에서는 행마다 3칸을 세로로 쌓아 390px 가로 넘침을 막는다 ── */
+  .tbl{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:13px;table-layout:fixed}
+  .tbl thead{display:none}
+  .tbl tr{display:block;border-top:1px solid var(--line);padding:10px 0}
+  .tbl tr:first-child{border-top:0;padding-top:2px}
+  .tbl td{display:block;padding:0;font-size:13px;line-height:1.6;color:#3A342C;letter-spacing:-.2px}
+  .tbl td[data-l="준비물"]{font-weight:700;color:var(--ink);font-size:13.6px;margin-bottom:3px}
+  .tbl td[data-l="왜 필요해요?"]{margin-bottom:4px}
+  .tbl td[data-l="왜 필요해요?"]::before{
+    content:"왜 ";font-weight:700;color:#A8A093;font-size:11.5px;
+  }
+  .tbl td[data-l="어디서 받아요?"]::before{
+    content:"받는 곳 ";font-weight:700;color:var(--teal-dark);font-size:11.5px;
+  }
+  .tbl td[data-l="어디서 받아요?"]{color:#4E483E;font-size:12.6px}
+
+  /* ── 측정 결과 막대 (숫자 비교 시각화) ── */
+  .measure{margin:14px 0 0 !important;line-height:1.45}
+  .measure b{display:block;font-size:14px;margin-bottom:2px}
+  .measure span{display:block;font-weight:400;color:#8A8277;font-size:11.8px;letter-spacing:-.2px}
+  .gain{list-style:none;margin:10px 0 0;padding:0}
+  .gain li{border-top:1px solid var(--line);padding:9px 0}
+  .gain li:first-child{border-top:0;padding-top:2px}
+  .gain .g-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .gain .g-cmd{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.25px;line-height:1.4}
+  .gain .g-cut{
+    flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--teal-dark);
+    background:var(--teal-soft);border-radius:6px;padding:2px 6px;letter-spacing:-.2px;
+  }
+  .gain .g-cut.low{color:#8A5A12;background:#FBEFD8}
+  .gain .g-num{margin-top:3px;font-size:11.8px;color:#6F685D;letter-spacing:-.2px}
+  .gain .g-num b{color:var(--ink);font-weight:900}
+  .gain .g-bar{margin-top:6px;height:6px;border-radius:999px;background:#F2EDE3;overflow:hidden}
+  .gain .g-bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+
+  /* ── 꼭 알아 둘 점 체크리스트 ── */
+  .checks{list-style:none;margin:0;padding:0}
+  .checks li{
+    position:relative;padding-left:22px;margin-bottom:11px;
+    font-size:13.6px;line-height:1.66;color:#3A342C;letter-spacing:-.2px;
+  }
+  .checks li:last-child{margin-bottom:0}
+  .checks li::before{
+    content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:3px;
+    background:var(--red-soft);border:1px solid #F0C9C1;
+  }
+
+  /* ── PDF 다운로드 카드 ── */
+  .pdf-card{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px;box-shadow:0 1px 2px rgba(35,30,20,.05),0 10px 24px rgba(35,30,20,.05);
+  }
+  .pdf-top{display:flex;align-items:center;gap:10px}
+  .pdf-badge{
+    flex:0 0 auto;width:40px;height:46px;border-radius:7px;background:var(--red);
+    color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.04em;
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;
+    position:relative;box-shadow:0 3px 8px rgba(224,69,46,.28);
+  }
+  .pdf-badge::before{
+    content:"";position:absolute;top:0;right:0;
+    border-width:0 11px 11px 0;border-style:solid;
+    border-color:transparent #FAF7F1 transparent transparent;
+  }
+  .pdf-tt{flex:1 1 auto;min-width:0}
+  .pdf-tt strong{display:block;font-size:14.8px;font-weight:900;letter-spacing:-.45px;line-height:1.35}
+  .pdf-tt span{display:block;margin-top:2px;font-size:11.8px;color:#8A8277;letter-spacing:-.2px}
+  .pdf-cta{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:13px;text-decoration:none;
+    background:var(--ink);color:#fff;border-radius:11px;
+    padding:12px 14px;font-size:14px;font-weight:900;letter-spacing:-.4px;
+    box-shadow:0 3px 10px rgba(33,30,26,.16);
+  }
+  .pdf-cta:active{transform:scale(.99)}
+  .pdf-cta svg{width:15px;height:15px}
+  .pdf-fine{margin:9px 2px 0;font-size:11.3px;line-height:1.55;color:#A8A093;letter-spacing:-.1px;text-align:center}
+
+  /* ── 푸터 ── */
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--line);text-align:center;
+  }
+  .foot-name{font-size:14px;font-weight:900;letter-spacing:-.4px}
+  .foot-name b{color:var(--teal-dark)}
+  .foot-desc{margin:5px auto 0;max-width:300px;font-size:11.5px;line-height:1.65;color:#8A8277;letter-spacing:-.2px}
+  .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:11px}
+  .foot-links a{
+    text-decoration:none;font-size:11.5px;font-weight:700;color:#5A544A;letter-spacing:-.2px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+  }
+  .foot-copy{margin-top:14px;font-size:10.5px;color:#B3ABA0;line-height:1.7;letter-spacing:-.1px}
+
+  /* ── 토스트 ── */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    background:#211E1A;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
+    padding:9px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(33,30,26,.28);
+    opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;
+    white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:520px){
+    body{font-size:15.5px}
+    .page{padding:0 22px 56px}
+    h1{font-size:33px}
+  }
+  /* 인쇄로 뽑아도 깨지지 않게 */
+  @media print{
+    body{background:#fff}
+    .topbar .back,.pdf-card,#toast{display:none}
+    .card,.cmp,.toc{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="topbar">
+    <a class="back" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>전체 가이드</a>
+    <span class="num-badge">#42 · 12월 12일</span>
+  </nav>
+  <header class="hero">
+    <div class="eyebrow"><i></i>클로드 코드</div>
+    <h1>엑셀 숫자로<br>한글 정산보고서 채우기</h1>
+    <p class="sub">보조금 카드 내역 엑셀을 클로드 코드에 주고, 무료 도구 kordoc으로 한글(HWP) 정산보고서 서식을 그대로 채우는 법. 준비, 엑셀 정리, 부탁 한 문장, 검산, 줄이 모자랄 때까지</p>
+    <p class="lede">보조금 정산보고서는 엑셀에 다 있는 숫자를 한글 서식에 <b>한 칸씩 다시 치는</b> 일이 대부분이에요. 12월 10일 예시 공방의 카드 내역 19줄로 해 봤더니, 클로드 코드가 서식을 그대로 둔 채 <b>129칸</b>을 채웠어요. 결제했다 취소한 한 쌍은 승인번호로 찾아 뺐고, 비목별 집행률 <b>96.6%</b>까지 계산한 뒤 합계 세 곳이 맞는지 검산했어요.</p>
+    <div class="pills"><span class="pill"><b>129칸</b> 서식 그대로 채움</span><span class="pill"><b>96.6%</b> 집행률까지 계산</span><span class="pill"><b>12/10</b> 직접 돌린 결과</span></div>
+    <div class="hero-meta"><span>2026년 12월 10일 확인</span><span class="dot">·</span><span>클로드 코드(유료, 프로 요금제부터) + Node.js 20 이상(kordoc 실행용) · 정산보고서 서식(.hwp/.hwpx)과 집행 내역 엑셀</span><span class="dot">·</span><span>kordoc은 다른 개발자가 만든 무료 공개 도구(MIT) · 결과는 .hwpx 파일 · 내기 전 원본과 직접 대조</span></div>
+  </header>
+  
+  <nav class="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#s0"><span class="i">0</span><span class="t">무엇이 채워지나요?</span><span class="c">개요</span></a></li><li><a href="#s1"><span class="i">1</span><span class="t">1단계 준비</span><span class="c">5분</span></a></li><li><a href="#s2"><span class="i">2</span><span class="t">2단계 엑셀</span><span class="c">시트 3장</span></a></li><li><a href="#s3"><span class="i">3</span><span class="t">3단계 채우기</span><span class="c">한 문장</span></a></li><li><a href="#s4"><span class="i">4</span><span class="t">실제 결과</span><span class="c">129칸</span></a></li><li><a href="#s5"><span class="i">5</span><span class="t">4단계 줄 모자람</span><span class="c">묶기</span></a></li><li><a href="#s6"><span class="i">6</span><span class="t">꼭 알아 둘 점</span><span class="c">주의</span></a></li></ol></nav>
+  <div class="block-title"><span>STEP 00</span> 먼저 이것만</div><article class="card" id="s0"><div class="card-h"><span class="n">0</span><h2>무엇이 채워지나요?</h2></div><p>빈 정산보고서 서식(.hwp)과 집행 내역 엑셀 하나를 주면, 서식의 표와 글꼴은 그대로 두고 <b>빈칸만 채운 .hwpx 파일</b>이 나와요. 이번에 쓴 서식은 지방보조사업 정산보고서(별지 제3호서식, 앞뒤 2쪽)예요.</p><ul><li><b>정산총괄표</b>: 예산액, 집행액, 집행잔액, 이자 발생액, 잔액 사유</li><li><b>내역별·일자별 집행내역</b>: 보조금은 비목별로, 자부담은 건별로</li><li><b>보조금·자부담 집행내역</b>: 사업명, 교부액, 지출액, 집행잔액</li><li><b>전용카드 사용내역</b>: 비목별 계획액, 실제 사용액, 증감, <b>집행률</b></li><li><b>비목별 사용내역</b>: 세부내용, 당초 예산, 변경 사유</li></ul><div class="note">kordoc은 Anthropic이 만든 게 아니라 <b>다른 개발자가 만든 무료 공개 도구</b>(MIT)예요. 한컴오피스 없이 한글 파일(HWP·HWPX)을 읽고 고쳐요. 이 가이드는 클로드 코드에서만 해 봤어요.</div></article><div class="block-title"><span>STEP 01</span> 1단계</div><article class="card" id="s1"><div class="card-h"><span class="n">1</span><h2>준비하기</h2></div><ol class="steps"><li>교부기관이 준 정산보고서 서식(.hwp 또는 .hwpx)과 집행 내역 엑셀을 <b>새 폴더 하나</b>에 넣어요.</li><li>그 폴더에서 클로드 코드를 열고, 아래 부탁으로 Node.js와 kordoc이 돌아가는지 먼저 봐요.</li></ol><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에: 준비 확인</span><button class="copy-btn" type="button" data-copy="p-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-1">node -v로 Node.js 버전을 확인해 줘.
+20 미만이거나 없으면 내 컴퓨터에 맞는 설치 방법을 알려 줘.
+있으면 npx kordoc --version으로 kordoc이 실행되는지도 봐 줘.</pre></div><ol class="steps"><li>클로드 코드가 명령을 실행해도 되는지 물으면, 무슨 명령인지 읽어 보고 허락해요. 한글 표를 엑셀로 꺼내는 반대 방향은 허브 <b>39번</b>에 있어요.</li><li><b>이렇게 보이면 성공:</b> Node.js 버전이 v20 이상으로 나오고 kordoc 버전 번호가 뜨면 준비 끝이에요.</li></ol></article><div class="block-title"><span>STEP 02</span> 2단계</div><article class="card" id="s2"><div class="card-h"><span class="n">2</span><h2>엑셀 정리</h2></div><p>카드사에서 내려받은 내역을 그대로 써도 되지만, 아래 세 가지가 시트로 나뉘어 있으면 클로드 코드가 헷갈리지 않아요. 이번 예시 엑셀(가상의 '나무결 공방')도 이렇게 만들었어요.</p><ul><li><b>보조금카드</b>: 승인일, 비목, 내용, 금액, <b>승인번호</b>. 취소 건은 금액에 빼기(-)를 붙여 그대로 둬요</li><li><b>자부담</b>: 지출일, 비목, 내용, 금액, 지급 방법</li><li><b>예산</b>: 교부 보조금, 자부담, 이자 발생액, 비목별 당초 계획액과 세부내용</li></ul><div class="ok"><span class="tag">핵심</span>승인번호 칸이 있으면 '같은 승인번호로 결제했다 취소한 짝'을 클로드 코드가 스스로 찾아요. 이번 예시는 19줄 중 한 쌍(612,000원)이 그랬어요.</div></article><div class="block-title"><span>STEP 03</span> 3단계</div><article class="card" id="s3"><div class="card-h"><span class="n">3</span><h2>채워 달라고 하기</h2></div><p>아래 문장을 붙여 넣어요. 파일 이름은 내 파일에 맞게 바꿔요. 12월 10일에 쓴 문장 그대로예요.</p><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에 붙여 넣기: 정산보고서 채우기</span><button class="copy-btn" type="button" data-copy="p-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-2">정산보고서.hwp 빈칸을 나무결공방_보조금내역.xlsx 숫자로 채워 줘. 같은 승인번호로 결제했다 취소한 건은 빼고, 비목별로 합쳐서 증감·집행률까지 계산해. 서식은 그대로 두고, 다 채우면 합계가 맞는지 검산해 줘.</pre></div><ol class="steps"><li>클로드 코드가 kordoc으로 서식을 .hwpx로 바꾸고, 표를 글(마크다운)로 꺼내 읽어요.</li><li>엑셀을 읽어 빈칸에 넣을 값을 계산하는 스크립트를 짜서 돌려요.</li><li>kordoc <code>patch</code>로 원본 서식에 값만 다시 써 넣고, <code>validate</code>로 파일 구조를 검사해요.</li><li><b>이렇게 보이면 성공:</b> <code>129개 변경 적용 (원본 서식 보존)</code>과 <code>✓ 구조 검증 통과</code>가 뜨면 채운 파일이 만들어진 거예요. 숫자는 내 서식과 내역에 따라 달라요.</li></ol><div class="note">영상 속 터미널 화면은 명령을 줄인 설명용이에요. 실제로는 위 순서대로 kordoc 명령과 클로드 코드가 쓴 스크립트가 돌았어요.</div></article><div class="block-title"><span>STEP 04</span> 12월 10일에 돌려 본 것</div><article class="card" id="s4"><div class="card-h"><span class="n">4</span><h2>실제 결과</h2></div><p>예시 공방 데이터(보조금 500만 원, 자부담 100만 원)로 나온 그대로예요.</p><ul><li><b>취소 짝 빼기</b>: 승인번호 31011802로 결제 612,000원, 취소 -612,000원. 이 둘을 빼서 카드 내역 <b>19줄 → 17건</b></li><li><b>비목별 합계</b>: 재료비 2,746,300원, 홍보비 612,000원, 임차료 900,000원, 소모품비 571,900원</li><li><b>증감·집행률</b>: 계 4,830,200 ÷ 5,000,000 = <b>96.6%</b>(재료비 98.1, 홍보비 87.4, 임차료 100.0, 소모품비 95.3)</li><li><b>총괄표</b>: 자부담까지 합친 집행액 5,830,200원, 집행잔액 169,800원, 이자 2,140원</li><li><b>검산</b>: 내역 17건 합계, 비목 4줄 합계, 총괄표 보조금 집행액이 모두 4,830,200원으로 같음</li></ul><div class="ok"><span class="tag">핵심</span>kordoc으로 다시 읽어 보니 편집본과 결과 파일 내용이 완전히 같았고, 구조 검증도 통과했어요.</div></article><div class="block-title"><span>STEP 05</span> 4단계</div><article class="card" id="s5"><div class="card-h"><span class="n">5</span><h2>줄이 모자랄 때</h2></div><p>딱 하나 안 된 게 있어요. <b>서식 표에 줄을 늘리지는 못해요.</b> 이번 서식의 보조금 칸은 비목 4줄뿐이라, 17건을 다 쓸 자리가 없었어요.</p><ol class="steps"><li>클로드 코드는 17건을 <b>비목별 4줄로 묶어</b> '원목 판재 30장 외 7건'처럼 적고, 지출 번호 칸에 '1~8'처럼 범위를 넣었어요.</li><li>건별 내역이 꼭 표에 있어야 한다면, 한글에서 표에 줄을 먼저 늘려 둔 서식으로 다시 부탁해요(이 방법은 이번에 시험하지 않았어요).</li></ol><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에: 다 채운 뒤 확인</span><button class="copy-btn" type="button" data-copy="p-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-3">채운 hwpx를 kordoc으로 다시 읽어서 확인해 줘.
+- 빈칸이 남은 곳이 있으면 어디인지
+- 엑셀 원본과 다른 숫자가 있으면 그 칸과 원래 값
+- 묶어서 적은 줄이 있으면 묶인 건 목록
+을 표로 보여 줘.</pre></div></article><div class="block-title"><span>STEP 06</span> 주의</div><article class="card" id="s6"><div class="card-h"><span class="n">6</span><h2>꼭 알아 둘 점</h2></div><ul class="checks"><li><b>kordoc은 Anthropic이 아니라 다른 개발자가 만든 공개 도구예요(MIT).</b> 설치·실행은 내 판단으로 하고, 클로드 코드가 명령을 돌리기 전에 무슨 명령인지 읽어 봐요.</li><li><b>한컴오피스(한글)에서는 열어 보지 못했어요.</b> kordoc 구조 검증과 kordoc이 그린 미리보기 그림으로만 확인했어요. 내기 전에 한글에서 열어 칸이 제대로 보이는지 꼭 봐요.</li><li>파일 탐색기의 <b>미리보기 그림</b>은 고치기 전 빈 서식 그대로일 수 있어요(kordoc 안내). 파일을 열면 채운 내용이 보여요.</li><li>1번 정산총괄표의 <b>% 칸</b>은 예산 쪽은 구성비, 집행 쪽은 집행률로 읽고 채웠어요(해석은 추정). 교부기관의 작성 요령이 있으면 그쪽을 따라요.</li><li>지자체·교부기관마다 <b>자체 서식</b>을 쓰기도 해요. 내 서식으로 부탁하고, 숫자와 서식은 내기 전에 원본과 한 번 더 대조해요.</li><li>영상과 이 가이드의 공방·카드 내역은 <b>설명용 예시</b>예요. 실제 내역에 거래처 개인 이름 같은 개인정보가 있으면, 클로드 코드가 읽은 내용이 Anthropic으로 간다는 점을 알고 써요.</li><li>클로드 코드는 <b>프로 요금제(월 20달러)부터</b>예요(12/3 요금제 페이지 확인). kordoc은 <b>Node.js 20 이상</b>이 있어야 돌아가요.</li></ul></article>
+  <article class="card" id="src"><div class="card-h"><span class="n">↗</span><h2>출처</h2></div>
+    <ul class="sources"><li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터: 지방자치단체 보조금 관리에 관한 법률 시행규칙</a><span class="src-meta">별지 제3호서식 지방보조사업 정산보고서(시행 2023.12.13), 2026년 12월 10일 확인</span></li><li><a href="https://github.com/chrisryugj/kordoc" target="_blank" rel="noopener">kordoc 깃허브 저장소</a><span class="src-meta">2026년 12월 10일 확인(4.25.69, MIT, Node.js 20 이상, to-hwpx·patch·validate·render)</span></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude 요금제</a><span class="src-meta">2026년 12월 3일 확인(클로드 코드는 Pro 이상)</span></li></ul>
+    <div class="note">채우기와 검산은 12월 10일 클로드 코드에서 예시 데이터(가상의 '나무결 공방', 실제 가게 아님)로 실제로 돌린 결과예요. 영상 끝 화면의 검색 결과는 설명용 그림이에요.</div>
+  </article>
+  <section class="pdf-card">
+    <div class="pdf-top"><div class="pdf-badge">PDF</div><div class="pdf-tt"><strong>이 가이드 PDF로 다운받기</strong><span>A4 4쪽 · 저장해 두고 따라 하세요</span></div></div>
+    <a class="pdf-cta" href="guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8v10.4"/><path d="M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.6 19.4h14.8"/></svg>다운받기</a>
+    <p class="pdf-fine">인쇄해서 책상에 두고 봐도 되게 만들었어요. 폰에서 열어도 글씨가 깨지지 않아요.</p>
+  </section>
+  <footer>
+    <div class="foot-name"><b>@ai.onepage</b></div>
+    <p class="foot-desc">누구나 따라 하는 AI 툴 사용법. 보고 바로 따라만 하면 돼요. 새 가이드는 인스타와 허브에 올라와요.</p>
+    <div class="foot-links"><a href="../../">전체 가이드 허브</a><a href="https://instagram.com/ai.onepage" target="_blank" rel="noopener">인스타 @ai.onepage</a></div>
+    <p class="foot-copy">#42 · 엑셀 숫자로 한글 정산보고서 채우기 · 12월 12일<br>국가법령정보센터의 「지방자치단체 보조금 관리에 관한 법률 시행규칙」 별지 제3호서식(시행 2023.12.13), kordoc 4.25.69 설명서(2026년 12월 10일 확인)와 12월 10일 예시 데이터로 직접 돌린 결과로 썼어요.</p>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite">복사됐어요 ✓</div>
+
+<script>
+/* 복사 버튼: navigator.clipboard → 실패하면 textarea + execCommand (인스타 인앱 웹뷰 대응).
+   이 스크립트는 손대지 않는다. 버튼은 .copy-btn, 대상은 data-copy="pre의 id". */
+(function(){
+  var timers = new WeakMap();
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); },
+        function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById(btn.getAttribute('data-copy'));
+      if (!box) return;
+      var text = box.innerText.replace(/\u00a0/g, ' ').trim();
+      var label = btn.querySelector('.copy-label');
+      copyText(text, function(ok){
+        if (ok) {
+          btn.classList.add('done');
+          if (label) label.textContent = '복사됨 ✓';
+        }
+        showToast(ok ? '복사됐어요 ✓' : '복사하지 못했어요');
+        clearTimeout(timers.get(btn));
+        timers.set(btn, setTimeout(function(){
+          btn.classList.remove('done');
+          if (label) label.textContent = '복사';
+        }, 2200));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
