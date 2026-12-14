@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>재계약서, 작년 거랑 바뀐 곳만 찾기 · ai.onepage #44</title>
+<style>
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Regular.woff2") format("woff2");font-weight:400;font-display:block}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Bold.woff2") format("woff2");font-weight:700;font-display:block}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Black.woff2") format("woff2");font-weight:900;font-display:block}
+
+  :root{
+    --ink:#211E1A;
+    --muted:#7C756B;
+    --line:#EDE7DB;
+    --teal:#0F8A72;
+    --teal-dark:#0B6B59;
+    --teal-soft:#DBF2E9;
+    --red:#E0452E;
+    --red-soft:#FBE3DE;
+    --code-bg:#F5F1E9;
+    --paper:#FAF7F1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{
+    font-family:"NotoKR",sans-serif;color:var(--ink);
+    font-size:9.35pt;line-height:1.56;word-break:keep-all;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  @page{size:A4;margin:14mm 15mm 16mm}
+
+  /* ── 머리글 ── */
+  .head{
+    background:var(--paper);border:1px solid var(--line);border-radius:4mm;
+    padding:6.2mm 6.5mm 5.6mm;margin-bottom:4.2mm;
+  }
+  .head-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4mm}
+  .head-brand{font-size:8.4pt;font-weight:900;letter-spacing:.04em;color:var(--teal-dark)}
+  .head-num{
+    font-size:8pt;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);
+    border-radius:20px;padding:1.2mm 3mm;
+  }
+  .head h1{margin:0;font-size:21pt;font-weight:900;letter-spacing:-.03em;line-height:1.24}
+  .head .sub{margin:2mm 0 0;font-size:11pt;font-weight:700;color:var(--teal-dark);letter-spacing:-.02em}
+  .head .lede{margin:3mm 0 0;font-size:9.4pt;line-height:1.66;color:#4E483E}
+  .head .pills{display:flex;gap:1.6mm;margin-top:3.4mm;flex-wrap:wrap}
+  .head .pill{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:1.1mm 2.6mm;font-size:8.4pt;font-weight:700;color:#3A342C;
+  }
+  .head .meta{margin-top:3mm;font-size:7.9pt;color:var(--muted)}
+  .head .meta b{color:#5F594F;font-weight:700}
+
+  /* ── 비교 (선택) ── */
+  .cmp{border:1px solid var(--line);border-radius:4mm;padding:4.4mm 5.4mm;margin-bottom:4.2mm;break-inside:avoid}
+  .cmp h2{margin:0 0 3mm;font-size:10.5pt;font-weight:900;letter-spacing:-.02em}
+  .cmp h2 em{font-style:normal;font-weight:700;font-size:7.8pt;color:var(--muted);margin-left:2mm}
+  .cmp-row{display:flex;gap:6mm}
+  .cmp-col{flex:1 1 0;min-width:0}
+  .cmp-col + .cmp-col{border-left:1px solid var(--line);padding-left:6mm}
+  .cmp-label{font-size:7.9pt;font-weight:700;color:var(--muted);margin-bottom:2.4mm}
+  .bar-row{display:flex;align-items:center;gap:2mm;margin-bottom:1.8mm}
+  .bar-name{flex:0 0 27mm;font-size:7.9pt;color:#5F594F;line-height:1.3}
+  .bar-track{flex:1 1 auto;height:2.4mm;border-radius:20px;background:#F2EDE3;overflow:hidden}
+  .bar-fill{height:100%;border-radius:20px;background:var(--red)}
+  .bar-fill.mild{background:#E8B7AC}
+  .bar-fill.teal{background:var(--teal)}
+  .bar-val{flex:0 0 auto;font-size:8.2pt;font-weight:900;min-width:17mm;text-align:right}
+  .cmp-foot{margin-top:2mm;font-size:7.8pt;line-height:1.5;color:#5F594F}
+  .cmp-foot b{font-weight:700;color:var(--ink)}
+
+  /* ── 목차 ── */
+  .toc{
+    background:var(--paper);border:1px solid var(--line);border-radius:4mm;
+    padding:3.4mm 5.4mm;margin-bottom:4.2mm;break-inside:avoid;
+  }
+  .toc h2{margin:0 0 1.6mm;font-size:8pt;font-weight:900;color:var(--muted);letter-spacing:.06em}
+  .toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:7mm}
+  .toc li{font-size:8.4pt;color:#3A342C;padding:.7mm 0;break-inside:avoid}
+  .toc li b{color:var(--teal);font-weight:900;margin-right:1.4mm}
+  .toc li span{color:#A8A093;font-size:7.4pt}
+
+  /* ── 섹션 ── */
+  .sec{margin-bottom:3.4mm}
+  .sec-h{break-after:avoid}
+  .sec>.kicker{break-after:avoid}
+  p{orphans:3;widows:3}
+  li{orphans:2;widows:2}
+  .sec>.kicker:first-child{margin-top:0}
+  .sec-h{display:flex;align-items:baseline;gap:2mm;margin:0 0 1.6mm}
+  .sec-h .n{
+    flex:0 0 auto;font-size:8pt;font-weight:900;color:var(--teal-dark);
+    background:var(--teal-soft);border-radius:1.4mm;padding:.3mm 1.6mm;
+  }
+  .sec-h h2{margin:0;font-size:11.4pt;font-weight:900;letter-spacing:-.03em}
+  .sec p{margin:0 0 1.8mm;font-size:9.4pt;line-height:1.64;color:#2C2822}
+  .sec p:last-child{margin-bottom:0}
+  .sec b,.sec strong{font-weight:700;color:var(--ink)}
+  code.brk{white-space:normal;overflow-wrap:anywhere}
+  code{
+    font-family:"SFMono-Regular",Menlo,Consolas,"NotoKR",monospace;font-size:8.3pt;
+    background:var(--code-bg);border:.4pt solid #E3DCCE;border-radius:1mm;padding:0 .8mm;
+    white-space:nowrap;word-break:normal;overflow-wrap:normal;
+  }
+
+  ol.steps{margin:0 0 1.8mm;padding-left:5.2mm}
+  ol.steps li{font-size:9.1pt;line-height:1.55;margin-bottom:1mm;padding-left:.6mm}
+  ol.steps li::marker{color:var(--teal);font-weight:700}
+  ul.plain{margin:0 0 1.8mm;padding-left:4.4mm}
+  ul.plain li{font-size:9.1pt;line-height:1.56;margin-bottom:1.2mm}
+  ul.plain li::marker{color:#C0B7A8}
+
+  .ok{
+    background:var(--teal-soft);border-radius:2mm;padding:2.2mm 3mm;margin:1.6mm 0;
+    font-size:8.6pt;line-height:1.55;color:#0A4F42;break-inside:avoid;
+  }
+  .ok b{color:#0A4F42}
+  .ok .tag{
+    display:inline-block;background:var(--teal);color:#fff;font-size:7.2pt;font-weight:900;
+    border-radius:1mm;padding:0 1.4mm;margin-right:1.4mm;
+  }
+  .note{
+    background:var(--paper);border-left:.9mm solid #E3DCCE;border-radius:0 2mm 2mm 0;
+    padding:2mm 3mm;margin:1.6mm 0;font-size:8.5pt;line-height:1.58;color:#5F594F;break-inside:avoid;
+  }
+
+  /* ── 표 ── */
+  table{width:100%;border-collapse:collapse;margin:1mm 0 1.8mm;font-size:8.6pt;break-inside:avoid}
+  thead th{
+    background:var(--paper);text-align:left;font-weight:900;font-size:8pt;color:#5F594F;
+    padding:1.8mm 2.4mm;border-bottom:.5pt solid #DDD6C8;
+  }
+  tbody td{padding:1.8mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top;line-height:1.55}
+  tbody tr{break-inside:avoid}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td:first-child{font-weight:700;color:var(--ink)}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.cut{
+    font-weight:900;color:var(--teal-dark);white-space:nowrap;text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  td.cut.low{color:#8A5A12}
+  a{color:var(--teal-dark);text-decoration:none;border-bottom:.3pt solid #C9DCD5}
+
+  /* ── 프롬프트 ── */
+  .prompt{border:.5pt solid #E0D8C8;border-radius:2.4mm;overflow:hidden;margin:1.6mm 0 2mm;break-inside:avoid}
+  .prompt-h{
+    background:#EDE7DA;padding:1.6mm 3mm;font-size:7.9pt;font-weight:700;color:#6F685D;
+    display:flex;justify-content:space-between;
+  }
+  .prompt-h span{font-weight:700}
+  .prompt-h em{font-style:normal;font-size:7.2pt;color:#8E877A}
+  .prompt pre{
+    margin:0;padding:2.6mm 3mm;background:var(--code-bg);
+    font-family:"SFMono-Regular",Menlo,Consolas,"NotoKR",monospace;
+    font-size:8.2pt;line-height:1.6;color:#2A2620;white-space:pre-wrap;word-break:break-word;
+  }
+
+  /* ── 푸터(마지막 페이지) ── */
+  .end{
+    margin-top:4mm;border-top:1px solid var(--line);padding-top:3mm;
+    display:flex;justify-content:space-between;gap:5mm;break-inside:avoid;
+  }
+  .end-brand{font-size:9pt;font-weight:900;color:var(--teal-dark);letter-spacing:.02em}
+  .end-desc{font-size:7.8pt;color:var(--muted);line-height:1.55;margin-top:.8mm;max-width:95mm}
+  .end-meta{font-size:7.4pt;color:#A8A093;text-align:right;line-height:1.6}
+
+  .kicker{font-size:7.6pt;font-weight:900;color:#A8A093;letter-spacing:.1em;margin:4mm 0 1.4mm}
+  .kicker:first-child{margin-top:0}
+  .measure-cap{font-size:7.9pt;color:var(--muted);margin:0 0 1.2mm}
+  .measure-cap b{color:var(--ink);font-weight:700}
+  .footer-note{
+    margin-top:3mm;background:var(--paper);border:1px solid var(--line);border-radius:2mm;
+    padding:2.4mm 3mm;font-size:7.9pt;line-height:1.58;color:#5F594F;
+  }
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="head-top"><div class="head-brand">@ai.onepage · AI 툴 가이드</div><div class="head-num">#44 · 12월 14일</div></div>
+  <h1>재계약서, 작년 거랑 바뀐 곳만 찾기</h1>
+  <p class="sub">작년 근로계약서와 올해 재계약서(한글 HWP)를 클로드 코드에 주고, 무료 도구 kordoc으로 바뀐 곳만 골라 1년 기준 차이까지 계산하는 법. 준비, 부탁 한 문장, 실제 결과, 서명 전에 물어볼 것</p>
+  <p class="lede">재계약서는 작년 것과 거의 같아 보여서 <b>바뀐 칸을 놓치기 쉬워요.</b> 12월 12일 예시 계약서 두 개로 해 봤더니, 클로드 코드가 서식 전체에서 <b>바뀐 5곳</b>만 골라냈어요. 월급은 한 달 10만 원 올랐지만, 상여금이 빠져서 1년으로 계산하면 <b>80만 원 덜</b> 받는 계약서였어요.</p>
+  <div class="pills"><span class="pill">5곳 바뀐 곳만 골라 줌</span><span class="pill">−80만 원 1년 기준 차이(예시)</span><span class="pill">12/12 직접 돌린 결과</span></div>
+  <div class="meta"><b>2026년 12월 12일 확인</b> · 클로드 코드(유료, 프로 요금제부터) + Node.js 20 이상(kordoc 실행용) · 작년 근로계약서와 올해 재계약서 파일(.hwp/.hwpx) · kordoc은 다른 개발자가 만든 무료 공개 도구(MIT) · 비교는 파일을 고치지 않고 읽기만 해요 · 법률 상담이 아니에요</div>
+</div>
+
+<div class="toc"><h2>목차</h2><ol><li><b>0</b>무엇을 찾아 주나요?</li><li><b>1</b>1단계 준비</li><li><b>2</b>2단계 비교</li><li><b>3</b>실제 결과</li><li><b>4</b>3단계 물어보기</li><li><b>5</b>근로기준법 제17조</li><li><b>6</b>꼭 알아 둘 점</li></ol></div>
+<section class="sec"><div class="kicker">STEP 00 · 먼저 이것만</div><div class="sec-h"><span class="n">0</span><h2>무엇을 찾아 주나요?</h2></div><p>회사가 준 <b>올해 재계약서</b>와 <b>작년 근로계약서</b>(.hwp 또는 .hwpx) 두 개를 주면, 클로드 코드가 kordoc으로 두 파일을 맞대 보고 <b>바뀐 곳만</b> 골라 줘요. 돈이 바뀐 칸은 1년 기준으로 얼마 차이 나는지까지 계산해요. 한컴오피스를 열지 않아도 돼요.</p><ul class="plain"><li><b>바뀐 곳 목록</b>: 문단과 표 칸마다 작년 → 올해</li><li><b>1년 기준 계산</b>: 월급 × 12개월에 상여금·수당처럼 돈이 바뀐 칸을 합쳐서</li><li><b>날짜 변화</b>: 계약기간, 월급날, 작성일처럼 금액이 아니어서 놓치기 쉬운 칸</li></ul><div class="note">kordoc은 Anthropic이 만든 게 아니라 <b>다른 개발자가 만든 무료 공개 도구</b>(MIT)예요. 한컴오피스 없이 한글 파일(HWP·HWPX)을 읽고 비교해요. 이 가이드는 클로드 코드에서만 해 봤어요. 빈 근로계약서 서식을 채우는 법은 허브 <b>35번</b>에 있어요.</div></section><section class="sec"><div class="kicker">STEP 01 · 1단계</div><div class="sec-h"><span class="n">1</span><h2>준비하기</h2></div><ol class="steps"><li>작년 계약서와 올해 재계약서를 <b>새 폴더 하나</b>에 넣어요. 이름을 '근로계약서_2026', '근로계약서_2027'처럼 연도로 붙여 두면 헷갈리지 않아요.</li><li>계약서에 <b>주민번호·주소·연락처</b>가 적혀 있으면, 한글에서 복사본을 만들어 그 칸을 지운 뒤 넣어요. 클로드 코드가 읽은 내용은 Anthropic으로 가요.</li><li>그 폴더에서 클로드 코드를 열고, 아래 부탁으로 Node.js와 kordoc이 돌아가는지 먼저 봐요.</li></ol><div class="prompt"><div class="prompt-h"><span>클로드 코드에: 준비 확인</span><em>복사해서 붙여 넣기</em></div><pre>node -v로 Node.js 버전을 확인해 줘.
+20 미만이거나 없으면 내 컴퓨터에 맞는 설치 방법을 알려 줘.
+있으면 npx kordoc --version으로 kordoc이 실행되는지도 봐 줘.</pre></div><ol class="steps"><li>클로드 코드가 명령을 실행해도 되는지 물으면, 무슨 명령인지 읽어 보고 허락해요.</li><li><b>이렇게 보이면 성공:</b> Node.js 버전이 v20 이상으로 나오고 kordoc 버전 번호가 뜨면 준비 끝이에요.</li></ol></section><section class="sec"><div class="kicker">STEP 02 · 2단계</div><div class="sec-h"><span class="n">2</span><h2>바뀐 곳 찾아 달라고 하기</h2></div><p>아래 문장을 붙여 넣어요. 12월 12일에 쓴 문장 그대로예요. 폴더에 파일이 여럿이면 두 파일 이름을 문장에 넣어요.</p><div class="prompt"><div class="prompt-h"><span>클로드 코드에 붙여 넣기: 바뀐 곳 찾기</span><em>복사해서 붙여 넣기</em></div><pre>작년 근로계약서랑 올해 수정본, 바뀐 곳만 찾아서 1년 기준으로 얼마 차이 나는지 계산해 줘</pre></div><ol class="steps"><li>클로드 코드가 kordoc <code>compare</code>로 두 파일을 문단과 표 단위로 맞대 봐요.</li><li>바뀐 줄만 '작년 → 올해'로 꺼내고, 돈이 바뀐 칸은 1년 기준으로 곱하고 더해요.</li><li><b>이렇게 보이면 성공:</b> <code>추가 0 · 삭제 0 · 변경 5 · 동일 175</code>처럼 한 줄이 뜨고, 아래에 바뀐 줄이 나오면 된 거예요. 숫자는 내 계약서에 따라 달라요.</li></ol><div class="note">영상 속 터미널 화면은 명령을 줄인 설명용이에요. 실제로는 클로드 코드가 kordoc 명령을 돌리고 그 결과로 계산했어요.</div></section><section class="sec"><div class="kicker">STEP 03 · 12월 12일에 돌려 본 것</div><div class="sec-h"><span class="n">3</span><h2>실제 결과</h2></div><p>고용노동부 표준근로계약서(기간의 정함이 있는 경우)로 만든 예시 계약서 두 개(가상의 회사와 근로자 '김예시')로 나온 그대로예요.</p><ul class="plain"><li><b>비교 결과</b>: 추가 0 · 삭제 0 · <b>변경 5</b> · 동일 175(문단·표 단위, 0.245초)</li><li><b>계약기간</b>: 2026년 1월 1일~12월 31일 → 2027년 1월 1일~12월 31일</li><li><b>월급</b>: 2,500,000원 → 2,600,000원</li><li><b>상여금</b>: 있음, 연 2회 회당 1,000,000원 → 없음</li><li><b>임금지급일</b>: 매월 10일 → 매월 25일(보름 늦게)</li><li><b>작성일</b>: 2025년 12월 22일 → 2026년 12월 21일</li></ul><p>돈이 바뀐 칸을 1년으로 계산하면 이래요(세금과 4대 보험을 떼기 전 금액).</p><ul class="plain"><li>작년: 월급 2,500,000 × 12 = 30,000,000 + 상여금 1,000,000 × 2 = 2,000,000 → <b>32,000,000원</b></li><li>올해: 월급 2,600,000 × 12 = 31,200,000 + 상여금 없음 → <b>31,200,000원</b></li><li>차이: 월급 +1,200,000, 상여금 −2,000,000 → 1년 <b>−800,000원</b></li></ul><div class="ok"><span class="tag">핵심</span>월급은 한 달 10만 원 올랐지만 상여금이 빠져서, 1년으로 보면 80만 원 줄었어요. 바뀐 5곳 중 돈과 날짜가 걸린 곳은 월급, 상여금, 월급날 3곳이었어요.</div></section><section class="sec"><div class="kicker">STEP 04 · 3단계</div><div class="sec-h"><span class="n">4</span><h2>서명 전에 물어볼 것</h2></div><p>바뀐 곳이 나오면 서명하기 전에 그 칸부터 회사에 물어봐요. 이번 예시라면 이런 질문이 나와요(예시 질문).</p><ul class="plain"><li><b>상여금</b>: 없어진 상여금이 월급에 합쳐진 건가요, 아예 없어진 건가요?</li><li><b>월급날</b>: 10일에서 25일로 바뀌는 첫 달에는 월급이 언제, 얼마 들어오나요?</li><li><b>1년 총액</b>: 1년으로 보면 줄어드는데, 새로 생기는 수당이 있나요?</li><li><b>계약기간</b>: 1년 뒤에도 다시 계약하는 조건인가요?</li></ul><div class="prompt"><div class="prompt-h"><span>클로드 코드에: 물어볼 질문 만들기</span><em>복사해서 붙여 넣기</em></div><pre>방금 찾은 바뀐 곳마다, 서명 전에 회사에 물어볼 질문을 한 줄씩 만들어 줘. 돈이나 날짜가 걸린 곳부터 순서대로.</pre></div><div class="note">위 질문 부탁은 12월 12일에 따로 돌려 보지 않은 예시 문장이에요. 질문은 내 계약서에서 바뀐 곳에 맞게 고쳐 써요.</div></section><section class="sec"><div class="kicker">STEP 05 · 알아 두면 좋은 것</div><div class="sec-h"><span class="n">5</span><h2>바뀐 조건도 서면으로</h2></div><p>근로기준법 제17조는 회사가 근로계약을 맺을 때 <b>임금, 소정근로시간, 휴일, 연차유급휴가</b> 등을 밝혀야 하고, <b>계약 뒤 이 사항을 바꿀 때도 같다</b>고 정해요. 임금의 구성항목·계산방법·지급방법 등이 적힌 서면(전자문서 포함)은 근로자에게 줘야 해요(2026년 12월 10일 시행본 기준).</p><ul class="plain"><li>서명한 재계약서는 <b>한 부 받아 두고</b>, 작년 계약서와 같은 폴더에 보관해요. 내년에 또 비교할 수 있어요.</li><li>내 경우가 궁금하면 고용노동부 고객상담센터(국번 없이 1350)에 물어볼 수 있어요.</li></ul><div class="note">이 가이드는 법률 상담이 아니라 <b>바뀐 곳을 찾는 방법</b>이에요. 내 경우에 맞는 판단은 상담센터나 전문가에게 물어봐요.</div></section><section class="sec"><div class="kicker">STEP 06 · 주의</div><div class="sec-h"><span class="n">6</span><h2>꼭 알아 둘 점</h2></div><ul class="plain"><li><b>kordoc은 Anthropic이 아니라 다른 개발자가 만든 공개 도구예요(MIT).</b> 설치·실행은 내 판단으로 하고, 클로드 코드가 명령을 돌리기 전에 무슨 명령인지 읽어 봐요.</li><li>계약서에는 주민번호·주소 같은 <b>개인정보</b>가 있어요. 클로드 코드가 읽은 내용은 Anthropic으로 가니, 가릴 수 있는 칸은 가리고 돌려요.</li><li>이번에는 <b>같은 표준 서식</b>으로 만든 두 파일을 비교했어요. 회사가 서식을 통째로 바꿨다면 '변경'보다 '추가·삭제'가 많이 나올 수 있어요(추정). 그럴 땐 '항목별로 짝지어 비교해 줘'라고 다시 부탁해요.</li><li><b>동일 175</b>는 서식 전체의 문단과 표 칸 묶음 수예요. 계약서마다 숫자가 달라요.</li><li><b>PDF나 사진</b>으로 받은 계약서는 이번에 시험하지 않았어요.</li><li>영상과 이 가이드의 회사·근로자·금액은 <b>설명용 예시</b>예요. 1년 계산은 세금과 4대 보험을 떼기 전 금액이에요.</li><li>클로드 코드는 <b>프로 요금제부터</b>예요(12/3 요금제 페이지 확인). kordoc은 <b>Node.js 20 이상</b>이 있어야 돌아가요.</li></ul></section>
+<section class="sec" style="break-before:page">
+  <div class="kicker">한 장 요약 · 인쇄해서 책상에</div>
+  <div class="sec-h"><span class="n">✓</span><h2>이 순서대로만 하면 돼요</h2></div>
+  <table><thead><tr><th style="width:8%">순서</th><th style="width:32%">할 일</th><th style="width:34%">명령·도구</th><th style="width:26%">결과</th></tr></thead><tbody><tr><td>1</td><td>준비</td><td>두 파일을 한 폴더에, 개인정보 가리기, Node.js 20·kordoc 확인</td><td>버전 번호</td></tr><tr><td>2</td><td>비교</td><td>부탁 한 문장: 바뀐 곳 찾고 1년 기준 계산</td><td>변경 N곳</td></tr><tr><td>3</td><td>계산 확인</td><td>돈이 바뀐 칸은 1년으로, 날짜 칸도 따로</td><td>1년 차이</td></tr><tr><td>4</td><td>물어보기</td><td>바뀐 칸부터 서명 전에 질문, 서면 한 부 받기</td><td>질문 목록</td></tr></tbody></table>
+  <div class="note">숫자는 예시 데이터 기준이에요. 법률 상담이 아니에요(12/12 확인).</div>
+  <div class="kicker">출처</div>
+  <ul class="plain"><li>고용노동부 개정 표준근로계약서(2025년) — https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250300356 · 2026년 12월 12일 확인(7쪽 중 2쪽 기간의 정함이 있는 경우)</li><li>국가법령정보센터: 근로기준법 — https://www.law.go.kr/법령/근로기준법 · 2026년 12월 12일 확인(제17조 근로조건의 명시, 시행 2026.12.10)</li><li>kordoc 깃허브 저장소 — https://github.com/chrisryugj/kordoc · 2026년 12월 12일 확인(4.25.69, MIT, Node.js 20 이상, compare)</li><li>Claude 요금제 — https://claude.com/pricing · 2026년 12월 3일 확인(클로드 코드는 Pro 이상)</li></ul>
+  <div class="footer-note">비교와 계산은 12월 12일 클로드 코드에서 예시 계약서(가상의 회사와 근로자, 실제 계약 아님)로 실제로 돌린 결과예요. 영상 끝 화면의 검색 결과는 설명용 그림이에요.</div>
+  <div class="end">
+    <div><div class="end-brand">@ai.onepage</div><div class="end-desc">누구나 따라 하는 AI 툴 사용법. 보고 바로 따라만 하면 돼요. 새 가이드는 인스타와 허브에 올라와요.</div></div>
+    <div class="end-meta">#44 · 재계약서, 작년 거랑 바뀐 곳만 찾기<br>12월 14일<br>lalapert.github.io/ai-onepage</div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,5 +1,16 @@
 [
   {
+    "num": 44,
+    "title": "재계약서, 작년 거랑 바뀐 곳만 찾기",
+    "summary": "작년 근로계약서와 올해 재계약서(한글 HWP)를 클로드 코드 + kordoc으로 비교해 바뀐 곳만 찾고 1년 기준 차이를 계산하는 법. 부탁 문장, 12/12 실제 결과, 서명 전에 물어볼 것",
+    "category": "클로드 코드",
+    "date": "2026-12-14",
+    "url": "./guides/44/",
+    "thumb": "thumbs/44_recontract.jpg",
+    "badge": "NEW",
+    "tags": "재계약 재계약서 근로계약서 계약서 비교 바뀐 곳 월급 상여금 월급날 한글 HWP HWPX kordoc 코독 클로드 코드 직장인 서명"
+  },
+  {
     "num": 43,
     "title": "홈페이지 검색준비 10가지 점검하고 고치기",
     "summary": "클로드 코드로 내 홈페이지 검색준비 10가지 점검. 설명 문장, 미리보기 정보와 그림, robots.txt, sitemap.xml까지 12/11 실제로 4/10 → 10/10 채운 결과와 직접 할 일 2번",
@@ -7,7 +18,7 @@
     "date": "2026-12-13",
     "url": "./guides/43/",
     "thumb": "thumbs/43_search.jpg",
-    "badge": "NEW",
+    "badge": null,
     "tags": "검색준비 검색 준비 홈페이지 네이버 서치어드바이저 구글 서치콘솔 robots sitemap 사이트맵 미리보기 og 오픈그래프 SEO 가게 클로드 코드"
   },
   {
