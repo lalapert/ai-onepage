@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>스마트스토어 상세페이지, 핵심 5가지 3000px 안에 · ai.onepage #45</title>
+<style>
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Regular.woff2") format("woff2");font-weight:400;font-display:block}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Bold.woff2") format("woff2");font-weight:700;font-display:block}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Black.woff2") format("woff2");font-weight:900;font-display:block}
+
+  :root{
+    --ink:#211E1A;
+    --muted:#7C756B;
+    --line:#EDE7DB;
+    --teal:#0F8A72;
+    --teal-dark:#0B6B59;
+    --teal-soft:#DBF2E9;
+    --red:#E0452E;
+    --red-soft:#FBE3DE;
+    --code-bg:#F5F1E9;
+    --paper:#FAF7F1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{
+    font-family:"NotoKR",sans-serif;color:var(--ink);
+    font-size:9.35pt;line-height:1.56;word-break:keep-all;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  @page{size:A4;margin:14mm 15mm 16mm}
+
+  /* ── 머리글 ── */
+  .head{
+    background:var(--paper);border:1px solid var(--line);border-radius:4mm;
+    padding:6.2mm 6.5mm 5.6mm;margin-bottom:4.2mm;
+  }
+  .head-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4mm}
+  .head-brand{font-size:8.4pt;font-weight:900;letter-spacing:.04em;color:var(--teal-dark)}
+  .head-num{
+    font-size:8pt;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);
+    border-radius:20px;padding:1.2mm 3mm;
+  }
+  .head h1{margin:0;font-size:21pt;font-weight:900;letter-spacing:-.03em;line-height:1.24}
+  .head .sub{margin:2mm 0 0;font-size:11pt;font-weight:700;color:var(--teal-dark);letter-spacing:-.02em}
+  .head .lede{margin:3mm 0 0;font-size:9.4pt;line-height:1.66;color:#4E483E}
+  .head .pills{display:flex;gap:1.6mm;margin-top:3.4mm;flex-wrap:wrap}
+  .head .pill{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:1.1mm 2.6mm;font-size:8.4pt;font-weight:700;color:#3A342C;
+  }
+  .head .meta{margin-top:3mm;font-size:7.9pt;color:var(--muted)}
+  .head .meta b{color:#5F594F;font-weight:700}
+
+  /* ── 비교 (선택) ── */
+  .cmp{border:1px solid var(--line);border-radius:4mm;padding:4.4mm 5.4mm;margin-bottom:4.2mm;break-inside:avoid}
+  .cmp h2{margin:0 0 3mm;font-size:10.5pt;font-weight:900;letter-spacing:-.02em}
+  .cmp h2 em{font-style:normal;font-weight:700;font-size:7.8pt;color:var(--muted);margin-left:2mm}
+  .cmp-row{display:flex;gap:6mm}
+  .cmp-col{flex:1 1 0;min-width:0}
+  .cmp-col + .cmp-col{border-left:1px solid var(--line);padding-left:6mm}
+  .cmp-label{font-size:7.9pt;font-weight:700;color:var(--muted);margin-bottom:2.4mm}
+  .bar-row{display:flex;align-items:center;gap:2mm;margin-bottom:1.8mm}
+  .bar-name{flex:0 0 27mm;font-size:7.9pt;color:#5F594F;line-height:1.3}
+  .bar-track{flex:1 1 auto;height:2.4mm;border-radius:20px;background:#F2EDE3;overflow:hidden}
+  .bar-fill{height:100%;border-radius:20px;background:var(--red)}
+  .bar-fill.mild{background:#E8B7AC}
+  .bar-fill.teal{background:var(--teal)}
+  .bar-val{flex:0 0 auto;font-size:8.2pt;font-weight:900;min-width:17mm;text-align:right}
+  .cmp-foot{margin-top:2mm;font-size:7.8pt;line-height:1.5;color:#5F594F}
+  .cmp-foot b{font-weight:700;color:var(--ink)}
+
+  /* ── 목차 ── */
+  .toc{
+    background:var(--paper);border:1px solid var(--line);border-radius:4mm;
+    padding:3.4mm 5.4mm;margin-bottom:4.2mm;break-inside:avoid;
+  }
+  .toc h2{margin:0 0 1.6mm;font-size:8pt;font-weight:900;color:var(--muted);letter-spacing:.06em}
+  .toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:7mm}
+  .toc li{font-size:8.4pt;color:#3A342C;padding:.7mm 0;break-inside:avoid}
+  .toc li b{color:var(--teal);font-weight:900;margin-right:1.4mm}
+  .toc li span{color:#A8A093;font-size:7.4pt}
+
+  /* ── 섹션 ── */
+  .sec{margin-bottom:3.4mm}
+  .sec-h{break-after:avoid}
+  .sec>.kicker{break-after:avoid}
+  p{orphans:3;widows:3}
+  li{orphans:2;widows:2}
+  .sec>.kicker:first-child{margin-top:0}
+  .sec-h{display:flex;align-items:baseline;gap:2mm;margin:0 0 1.6mm}
+  .sec-h .n{
+    flex:0 0 auto;font-size:8pt;font-weight:900;color:var(--teal-dark);
+    background:var(--teal-soft);border-radius:1.4mm;padding:.3mm 1.6mm;
+  }
+  .sec-h h2{margin:0;font-size:11.4pt;font-weight:900;letter-spacing:-.03em}
+  .sec p{margin:0 0 1.8mm;font-size:9.4pt;line-height:1.64;color:#2C2822}
+  .sec p:last-child{margin-bottom:0}
+  .sec b,.sec strong{font-weight:700;color:var(--ink)}
+  code.brk{white-space:normal;overflow-wrap:anywhere}
+  code{
+    font-family:"SFMono-Regular",Menlo,Consolas,"NotoKR",monospace;font-size:8.3pt;
+    background:var(--code-bg);border:.4pt solid #E3DCCE;border-radius:1mm;padding:0 .8mm;
+    white-space:nowrap;word-break:normal;overflow-wrap:normal;
+  }
+
+  ol.steps{margin:0 0 1.8mm;padding-left:5.2mm}
+  ol.steps li{font-size:9.1pt;line-height:1.55;margin-bottom:1mm;padding-left:.6mm}
+  ol.steps li::marker{color:var(--teal);font-weight:700}
+  ul.plain{margin:0 0 1.8mm;padding-left:4.4mm}
+  ul.plain li{font-size:9.1pt;line-height:1.56;margin-bottom:1.2mm}
+  ul.plain li::marker{color:#C0B7A8}
+
+  .ok{
+    background:var(--teal-soft);border-radius:2mm;padding:2.2mm 3mm;margin:1.6mm 0;
+    font-size:8.6pt;line-height:1.55;color:#0A4F42;break-inside:avoid;
+  }
+  .ok b{color:#0A4F42}
+  .ok .tag{
+    display:inline-block;background:var(--teal);color:#fff;font-size:7.2pt;font-weight:900;
+    border-radius:1mm;padding:0 1.4mm;margin-right:1.4mm;
+  }
+  .note{
+    background:var(--paper);border-left:.9mm solid #E3DCCE;border-radius:0 2mm 2mm 0;
+    padding:2mm 3mm;margin:1.6mm 0;font-size:8.5pt;line-height:1.58;color:#5F594F;break-inside:avoid;
+  }
+
+  /* ── 표 ── */
+  table{width:100%;border-collapse:collapse;margin:1mm 0 1.8mm;font-size:8.6pt;break-inside:avoid}
+  thead th{
+    background:var(--paper);text-align:left;font-weight:900;font-size:8pt;color:#5F594F;
+    padding:1.8mm 2.4mm;border-bottom:.5pt solid #DDD6C8;
+  }
+  tbody td{padding:1.8mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top;line-height:1.55}
+  tbody tr{break-inside:avoid}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td:first-child{font-weight:700;color:var(--ink)}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.cut{
+    font-weight:900;color:var(--teal-dark);white-space:nowrap;text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  td.cut.low{color:#8A5A12}
+  a{color:var(--teal-dark);text-decoration:none;border-bottom:.3pt solid #C9DCD5}
+
+  /* ── 프롬프트 ── */
+  .prompt{border:.5pt solid #E0D8C8;border-radius:2.4mm;overflow:hidden;margin:1.6mm 0 2mm;break-inside:avoid}
+  .prompt-h{
+    background:#EDE7DA;padding:1.6mm 3mm;font-size:7.9pt;font-weight:700;color:#6F685D;
+    display:flex;justify-content:space-between;
+  }
+  .prompt-h span{font-weight:700}
+  .prompt-h em{font-style:normal;font-size:7.2pt;color:#8E877A}
+  .prompt pre{
+    margin:0;padding:2.6mm 3mm;background:var(--code-bg);
+    font-family:"SFMono-Regular",Menlo,Consolas,"NotoKR",monospace;
+    font-size:8.2pt;line-height:1.6;color:#2A2620;white-space:pre-wrap;word-break:break-word;
+  }
+
+  /* ── 푸터(마지막 페이지) ── */
+  .end{
+    margin-top:4mm;border-top:1px solid var(--line);padding-top:3mm;
+    display:flex;justify-content:space-between;gap:5mm;break-inside:avoid;
+  }
+  .end-brand{font-size:9pt;font-weight:900;color:var(--teal-dark);letter-spacing:.02em}
+  .end-desc{font-size:7.8pt;color:var(--muted);line-height:1.55;margin-top:.8mm;max-width:95mm}
+  .end-meta{font-size:7.4pt;color:#A8A093;text-align:right;line-height:1.6}
+
+  .kicker{font-size:7.6pt;font-weight:900;color:#A8A093;letter-spacing:.1em;margin:4mm 0 1.4mm}
+  .kicker:first-child{margin-top:0}
+  .measure-cap{font-size:7.9pt;color:var(--muted);margin:0 0 1.2mm}
+  .measure-cap b{color:var(--ink);font-weight:700}
+  .footer-note{
+    margin-top:3mm;background:var(--paper);border:1px solid var(--line);border-radius:2mm;
+    padding:2.4mm 3mm;font-size:7.9pt;line-height:1.58;color:#5F594F;
+  }
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="head-top"><div class="head-brand">@ai.onepage · AI 툴 가이드</div><div class="head-num">#45 · 12월 15일</div></div>
+  <h1>스마트스토어 상세페이지, 핵심 5가지 3000px 안에</h1>
+  <p class="sub">사진 4장과 메모 5줄로 클로드 코드에 스마트스토어 상세페이지(가로 848px)를 맡기고, 가격·용량·보관·배송·발송이 접히기 전 3000px 안에 들었는지 재고, 올리기용 JPG로 자르는 법</p>
+  <p class="lede">스마트스토어 상세설명은 <b>4000px가 넘으면 3000px까지만</b> 먼저 보이고, 나머지는 손님이 '상세정보 펼쳐보기'를 눌러야 나와요(판매자 도움말). 12월 13일 예시 수제잼 가게로 클로드 코드에 상세페이지를 맡겨 보니, 세로 7,560px짜리가 나왔고 <b>가격·용량·보관·배송·발송 5가지가 모두 3000px 안</b>에 들어갔어요. 올리기용 JPG 7장까지 같이 받았어요.</p>
+  <div class="pills"><span class="pill">5/5 3000px 안</span><span class="pill">7장 JPG, 큰 장 222KB</span><span class="pill">12/13 직접 돌린 결과</span></div>
+  <div class="meta"><b>2026년 12월 13일 확인</b> · 클로드 코드(유료, 프로 요금제부터) + 상품 사진과 메모가 든 폴더 · 재고 자르는 도구 Playwright·Pillow(무료 오픈소스)는 처음 한 번 설치 · 규칙은 스마트스토어 판매자 도움말 기준(12/13 확인) · 실제 스토어에 올린 화면과 모바일에서 접히는 모습은 확인하지 못했어요</div>
+</div>
+
+<div class="toc"><h2>목차</h2><ol><li><b>0</b>접히는 규칙</li><li><b>1</b>1단계 재료</li><li><b>2</b>2단계 부탁</li><li><b>3</b>3단계 위치</li><li><b>4</b>4단계 올리기</li><li><b>5</b>실제 결과</li><li><b>6</b>꼭 알아 둘 점</li></ol></div>
+<section class="sec"><div class="kicker">STEP 00 · 먼저 이것만</div><div class="sec-h"><span class="n">0</span><h2>상세설명이 접히는 규칙</h2></div><p>스마트스토어 판매자 도움말에 상세설명 이미지 규칙이 있어요. 12월 13일에 확인한 내용이에요.</p><ul class="plain"><li><b>권장 가로 848px</b></li><li><b>이미지는 장당 최대 20MB</b></li><li><b>4000px가 넘으면 3000px 기준으로 노출</b>되고, 나머지는 영역 맨 아래 '상세정보 펼쳐보기/접기'에서 봐요</li><li>상세설명 안에 <b>외부 링크는 넣을 수 없어요</b></li><li><b>HTML 작성과 스마트에디터 ONE은 섞어 쓸 수 없어요</b></li></ul><div class="note">그래서 손님이 주문 전에 꼭 봐야 하는 <b>가격·용량·보관·배송·발송</b>은 위쪽 3000px 안에 두는 게 안전해요. 사진과 이야기는 그 아래로 내려도 돼요.</div></section><section class="sec"><div class="kicker">STEP 01 · 1단계</div><div class="sec-h"><span class="n">1</span><h2>재료 폴더 만들기</h2></div><ol class="steps"><li>새 폴더를 하나 만들고, 그 안에 <b>photos</b> 폴더를 만들어 상품 사진을 넣어요. 예시는 4장이에요.</li><li>같은 폴더에 <b>memo.txt</b>를 만들고 상품 정보를 다섯 줄쯤 적어요. 가격, 용량, 보관, 배송, 발송이 다 들어가게요.</li></ol><div class="prompt"><div class="prompt-h"><span>memo.txt (예시, 가상의 가게)</span><em>복사해서 붙여 넣기</em></div><pre>수제잼 3종 세트(딸기·오렌지·사과), 병마다 250g
+과일 70%에 설탕만 넣고, 작은 솥에서 하루 40병만 졸여요
+개봉 전 실온 6개월, 개봉 후 냉장 3주
+세트 29,000원, 2세트부터 무료배송
+선물 포장 무료, 주문 후 2일 안에 보내요</pre></div><div class="note">메모에 없는 내용은 상세페이지에 넣지 말라고 해 두면, 지어낸 문구가 들어가는 걸 막을 수 있어요. 2단계 문장 끝에 한 줄 붙이면 돼요.</div></section><section class="sec"><div class="kicker">STEP 02 · 2단계</div><div class="sec-h"><span class="n">2</span><h2>상세페이지 부탁하기</h2></div><ol class="steps"><li>그 폴더에서 클로드 코드를 열어요.</li><li>아래 문단을 그대로 붙여 넣어요. 12월 13일에 쓴 문장이에요.</li></ol><div class="prompt"><div class="prompt-h"><span>클로드 코드에 붙여 넣기: 상세페이지 만들기</span><em>복사해서 붙여 넣기</em></div><pre>memo.txt 메모 다섯 줄이랑 photos 폴더 사진 4장으로 스마트스토어 상세페이지 만들어 줘.
+가로는 848px(스마트스토어 도움말 권장 크기).
+상세설명이 4000px를 넘으면 위 3000px만 보이고 나머지는 '펼쳐보기'에 들어가니까,
+가격·용량·보관·배송·발송 다섯 가지는 3000px 안에 넣고, 다 만들면 각각 몇 px에 있는지 재 줘.
+마지막엔 올리기 좋게 JPG로 잘라 줘. 장당 20MB 아래로.
+메모에 없는 내용(효능, 후기, 수상 같은 것)은 넣지 마.</pre></div><div class="ok"><span class="tag">핵심</span>끝나면 상세페이지 HTML, 전체 그림 한 장, 잘린 JPG 여러 장, 다섯 가지 위치가 적힌 보고가 폴더에 생겨요.</div></section><section class="sec"><div class="kicker">STEP 03 · 3단계</div><div class="sec-h"><span class="n">3</span><h2>다섯 가지 위치 확인</h2></div><p>보고에서 다섯 가지가 <b>몇 px에서 시작하는지</b> 봐요. 모두 3000보다 작으면 접히기 전에 보여요.</p><div class="prompt"><div class="prompt-h"><span>클로드 코드에: 고친 뒤 다시 재기</span><em>복사해서 붙여 넣기</em></div><pre>상세페이지를 고쳤으면 가격·용량·보관·배송·발송 다섯 가지 위치를 다시 재 줘. 3000px을 넘는 게 있으면 위로 올리고, 고친 뒤 JPG도 다시 잘라 줘.</pre></div><div class="note">사진을 바꾸거나 문단을 늘리면 위치가 밀려요. 고칠 때마다 다시 재는 게 좋아요.</div></section><section class="sec"><div class="kicker">STEP 04 · 4단계</div><div class="sec-h"><span class="n">4</span><h2>JPG로 올리기</h2></div><ol class="steps"><li>잘린 JPG를 이름 순서(01, 02 …)대로 상품 등록 화면의 상세설명에 올려요.</li><li>올린 뒤 미리보기로 위에서부터 순서가 맞는지 봐요.</li></ol><div class="note">올리는 화면과 스마트에디터 ONE 사용법은 이번에 확인하지 않았어요. 이 가이드는 <b>올릴 그림을 만드는 쪽</b>까지예요.</div></section><section class="sec"><div class="kicker">STEP 05 · 12월 13일에 돌려 본 것</div><div class="sec-h"><span class="n">5</span><h2>실제 결과</h2></div><p>예시 수제잼 가게(실제 가게 아님), 사진 4장, 메모 5줄로 나온 그대로예요.</p><ul class="plain"><li><b>상세페이지</b>: 가로 848px, 세로 7,560px(4000px 넘음)</li><li><b>다섯 가지가 시작하는 위치</b>: 가격 1,386px, 용량 1,499px, 보관 1,648px, 배송 1,796px, 발송 1,944px</li><li><b>3000px 안</b>: 5개 중 5개</li><li><b>JPG 7장</b>: 01 110KB, 02 68KB, 03 143KB, 04 222KB, 05 44KB, 06 135KB, 07 36KB</li><li><b>가장 큰 장 222KB</b>: 도움말 한도(장당 20MB)보다 한참 작아요</li></ul><div class="ok"><span class="tag">핵심</span>요약 칸(가격·용량·보관·배송·발송)을 첫 화면 바로 아래에 모아 둔 덕분에, 아래쪽 이야기와 사진이 길어도 다섯 가지는 접히지 않았어요.</div></section><section class="sec"><div class="kicker">STEP 06 · 주의</div><div class="sec-h"><span class="n">6</span><h2>꼭 알아 둘 점</h2></div><ul class="plain"><li><b>재고 자르는 데 쓴 도구는 Playwright(마이크로소프트가 만든 무료 오픈소스, Apache-2.0, 1.63.0)와 Pillow(무료 오픈소스 이미지 도구)예요.</b> 설치 이름은 pip install playwright pillow, 그다음 playwright install chromium이에요. 클로드 코드에 설치를 맡겨도 되고, 처음엔 중요한 파일이 없는 새 폴더에서 해 보세요.</li><li><b>실제 스토어 화면은 확인하지 못했어요.</b> 만든 페이지를 직접 잰 값이라, 스토어에 올렸을 때 위치가 조금 다를 수 있어요. 모바일에서 어떻게 접히는지도 확인하지 못했어요.</li><li><b>3000px은 원본 이미지 기준</b>으로 쟀어요(가로 848px일 때). 가로를 다르게 만들면 같은 내용도 위치가 달라져요.</li><li>영상과 이 가이드의 가게·상품·메모·가격은 <b>설명용 예시</b>예요. 내 상품 정보로 바꿔서 쓰세요.</li><li>사진은 StockSnap(CC0)과 Colorado State University Extension(퍼블릭 도메인) 것을 썼어요. 내 상세페이지에는 <b>내가 찍은 사진</b>을 쓰세요.</li><li>클로드 코드는 <b>프로 요금제(월 결제 20달러)부터</b>예요(12/13 요금제 페이지 확인).</li></ul></section>
+<section class="sec" style="break-before:page">
+  <div class="kicker">한 장 요약 · 인쇄해서 책상에</div>
+  <div class="sec-h"><span class="n">✓</span><h2>이 순서대로만 하면 돼요</h2></div>
+  <table><thead><tr><th style="width:8%">순서</th><th style="width:32%">할 일</th><th style="width:34%">명령·도구</th><th style="width:26%">결과</th></tr></thead><tbody><tr><td>1</td><td>재료</td><td>photos 폴더에 사진, memo.txt에 다섯 줄</td><td>4장·5줄</td></tr><tr><td>2</td><td>부탁</td><td>가로 848px, 다섯 가지는 3000px 안, JPG로 잘라</td><td>한 문단</td></tr><tr><td>3</td><td>확인</td><td>다섯 가지 시작 위치가 3000보다 작은지</td><td>5/5</td></tr><tr><td>4</td><td>올리기</td><td>01부터 순서대로 상세설명에</td><td>7장</td></tr></tbody></table>
+  <div class="note">4000px 넘으면 3000px까지만 먼저 보여요(판매자 도움말, 12/13 확인). 실제 스토어·모바일 화면은 확인하지 못했어요.</div>
+  <div class="kicker">출처</div>
+  <ul class="plain"><li>스마트스토어 판매자 도움말: 상세설명 이미지 — https://help.sell.smartstore.naver.com/faq/content.help?faqId=3923 · 권장 가로 848px, 장당 20MB, 4000px 넘으면 3000px 기준 노출. 2026년 12월 13일 확인</li><li>Playwright for Python — https://github.com/microsoft/playwright-python · Microsoft, Apache-2.0, 1.63.0 사용</li><li>Claude 요금제 — https://claude.com/pricing · 2026년 12월 13일 확인(클로드 코드는 프로 요금제부터)</li><li>사진 출처 — https://stocksnap.io/photo/strawberry-fruit-RV2WZOWKSO · 딸기 StockSnap(CC0), 잼 병 3장 Colorado State University Extension(Flickr, 퍼블릭 도메인)</li></ul>
+  <div class="footer-note">상세페이지 만들기, 위치 재기, JPG 자르기는 12월 13일 클로드 코드에서 예시 가게(가상의 수제잼 가게, 실제 가게 아님)로 실제로 돌린 결과예요. 영상 끝 화면 검색 결과는 설명용 그림이에요.</div>
+  <div class="end">
+    <div><div class="end-brand">@ai.onepage</div><div class="end-desc">누구나 따라 하는 AI 툴 사용법. 보고 바로 따라만 하면 돼요. 새 가이드는 인스타와 허브에 올라와요.</div></div>
+    <div class="end-meta">#45 · 스마트스토어 상세페이지, 핵심 5가지 3000px 안에<br>12월 15일<br>lalapert.github.io/ai-onepage</div>
+  </div>
+</section>
+</body>
+</html>
