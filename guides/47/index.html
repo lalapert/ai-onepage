@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F1">
+<meta name="description" content="네이버 블로그 글을 클로드에 처음부터 맡기면 빈칸 16개, 내 얘기 0줄. 메모 7줄·사진 3장을 주고 문장마다 메모 번호를 달게 하는 부탁 문장과 검사법, 12/14 실제 결과">
+<title>네이버 블로그 초안, 메모 7줄로 쓰게 하는 부탁 · ai.onepage #47</title>
+<style>
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"NotoKR";src:url("../../fonts/NotoSansKR-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+
+  :root{
+    --bg:#FAF7F1;
+    --card:#FFFFFF;
+    --ink:#211E1A;
+    --muted:#7C756B;
+    --line:#EDE7DB;
+    --teal:#0F8A72;
+    --teal-dark:#0B6B59;
+    --teal-soft:#DBF2E9;
+    --red:#E0452E;
+    --red-soft:#FBE3DE;
+    --code-bg:#F4F0E8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"NotoKR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.62;word-break:keep-all;
+    font-size:15px;
+  }
+  .page{max-width:480px;margin:0 auto;padding:0 18px 40px;overflow-x:hidden}
+  a{color:var(--teal-dark);text-decoration:underline;text-decoration-color:#BFDCD3;
+    text-decoration-thickness:1px;text-underline-offset:2px}
+  code.brk{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  code{
+    font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,"NotoKR",monospace;
+    font-size:.9em;background:var(--code-bg);border:1px solid #E6DFD2;
+    border-radius:5px;padding:1px 5px;white-space:nowrap;word-break:normal;overflow-wrap:normal;
+  }
+
+  /* ── 상단 네비 ── */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 0 0;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:5px;
+    text-decoration:none;color:#5A544A;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px 6px 10px;font-size:12.5px;font-weight:700;letter-spacing:-.3px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04);
+  }
+  .back:active{transform:scale(.97)}
+  .back svg{width:12px;height:12px}
+  .num-badge{
+    font-size:11.5px;font-weight:700;letter-spacing:-.2px;
+    color:var(--teal-dark);background:var(--teal-soft);
+    border-radius:999px;padding:5px 11px;white-space:nowrap;
+  }
+
+  /* ── 히어로 ── */
+  .hero{padding:22px 2px 0}
+  .eyebrow{
+    font-size:11.5px;font-weight:700;color:var(--teal-dark);letter-spacing:-.1px;
+    display:flex;align-items:center;gap:6px;margin-bottom:9px;
+  }
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--teal);display:inline-block}
+  h1{
+    margin:0;font-size:29px;font-weight:900;line-height:1.26;letter-spacing:-1.1px;
+  }
+  .sub{
+    margin:9px 0 0;font-size:16.5px;font-weight:700;color:var(--teal-dark);
+    line-height:1.45;letter-spacing:-.5px;
+  }
+  .lede{
+    margin:12px 0 0;font-size:14px;line-height:1.68;color:#5F594F;letter-spacing:-.2px;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .pill{
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 11px;font-size:12.3px;font-weight:700;color:#3A342C;letter-spacing:-.3px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04);
+  }
+  .pill b{color:var(--teal);font-weight:900}
+  .hero-meta{
+    margin-top:12px;font-size:11.5px;color:#8A8277;letter-spacing:-.2px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  }
+  .hero-meta .dot{color:#C9C2B6}
+
+  /* ── 공통 카드 ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 16px 15px;margin-top:12px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04),0 6px 16px rgba(35,30,20,.035);
+  }
+  .card-h{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .card-h .n{
+    flex:0 0 auto;width:22px;height:22px;border-radius:7px;
+    background:var(--teal-soft);color:var(--teal-dark);
+    font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    letter-spacing:-.2px;
+  }
+  .card-h h2{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-.55px;line-height:1.35}
+  .card p{margin:0 0 9px;font-size:14px;line-height:1.68;color:#3A342C;letter-spacing:-.2px}
+  .card p:last-child{margin-bottom:0}
+  .card b,.card strong{font-weight:700;color:var(--ink)}
+  .card ul{margin:0 0 2px;padding-left:17px}
+  .card ul li{font-size:14px;line-height:1.68;color:#3A342C;margin-bottom:7px;letter-spacing:-.2px}
+  .card ul li:last-child{margin-bottom:0}
+  .card ul li::marker{color:#C9C2B6}
+
+  /* ── 섹션 타이틀(카드 밖) ── */
+  .block-title{
+    display:flex;align-items:baseline;gap:7px;margin:26px 2px 0;
+    font-size:12px;font-weight:700;color:#8A8277;letter-spacing:.02em;
+  }
+  .block-title span{color:var(--teal-dark)}
+
+  /* ── 한눈에 비교 (필요 없으면 이 블록 통째로 삭제) ── */
+  .cmp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;
+    box-shadow:0 1px 2px rgba(35,30,20,.04),0 8px 20px rgba(35,30,20,.04)}
+  .cmp h2{margin:0 0 12px;font-size:14px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:6px}
+  .cmp h2 em{font-style:normal;font-size:11px;font-weight:700;color:#8A8277;letter-spacing:-.1px}
+  .cmp-item{padding:12px 0;border-top:1px dashed #E6DFD2}
+  .cmp-item:first-of-type{border-top:0;padding-top:0}
+  .cmp-label{font-size:11.5px;font-weight:700;color:#8A8277;letter-spacing:-.2px;margin-bottom:8px}
+  .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .bar-row:last-of-type{margin-bottom:0}
+  .bar-name{flex:0 0 96px;font-size:11.6px;color:#5F594F;letter-spacing:-.3px;line-height:1.35}
+  .bar-track{flex:1 1 auto;height:9px;border-radius:999px;background:#F2EDE3;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:var(--red)}
+  .bar-fill.mild{background:#E8B7AC}
+  .bar-fill.teal{background:var(--teal)}
+  .bar-val{flex:0 0 auto;font-size:12px;font-weight:900;color:var(--ink);letter-spacing:-.3px;min-width:66px;text-align:right}
+  .bar-val small{font-size:10.5px;font-weight:700;color:#8A8277}
+  .cmp-foot{
+    margin-top:10px;font-size:11.5px;line-height:1.55;color:#6F685D;letter-spacing:-.2px;
+    background:#FBF8F2;border-radius:9px;padding:8px 10px;
+  }
+  .x-tag{
+    display:inline-block;background:var(--red-soft);color:#B33320;font-weight:900;
+    font-size:11px;border-radius:6px;padding:1.5px 6px;margin-left:4px;letter-spacing:-.1px;
+  }
+
+  /* ── 목차 ── */
+  .toc{
+    background:#FBF8F2;border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px 12px;margin-top:14px;
+  }
+  .toc h2{margin:0 0 8px;font-size:12px;font-weight:900;color:#8A8277;letter-spacing:.03em}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  .toc li{margin:0}
+  .toc a{
+    display:flex;align-items:baseline;gap:8px;
+    text-decoration:none;color:#3A342C;font-size:13.3px;letter-spacing:-.25px;
+    padding:5.5px 0;border-top:1px solid #EFE9DE;
+  }
+  .toc li:first-child a{border-top:0}
+  .toc a .i{flex:0 0 14px;font-size:11.5px;font-weight:900;color:var(--teal)}
+  .toc a .t{flex:1 1 auto}
+  .toc a .c{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#A8A093}
+
+  /* ── 코드/프롬프트 박스 ── */
+  .prompt{
+    margin:10px 0 4px;border:1px solid #E2DACB;border-radius:12px;overflow:hidden;
+    background:var(--code-bg);
+  }
+  .prompt-h{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#EDE7DA;padding:7px 9px 7px 11px;
+  }
+  .prompt-h .lbl{
+    font-size:11px;font-weight:700;color:#6F685D;letter-spacing:-.2px;
+    display:flex;align-items:center;gap:5px;min-width:0;
+  }
+  .prompt-h .lbl svg{width:12px;height:12px;flex:0 0 auto;color:#8A8277}
+  .copy-btn{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--card);border:1px solid #DCD3C4;border-radius:7px;
+    padding:4px 9px;font-size:11.5px;font-weight:700;color:#3A342C;letter-spacing:-.2px;
+    line-height:1;white-space:nowrap;transition:background .15s,color .15s,border-color .15s;
+  }
+  .copy-btn svg{width:11px;height:11px}
+  .copy-btn:active{transform:scale(.96)}
+  .copy-btn.done{background:var(--teal);border-color:var(--teal);color:#fff}
+  .prompt pre{
+    margin:0;padding:11px 12px 12px;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,"NotoKR",monospace;
+    font-size:12px;line-height:1.62;color:#2A2620;white-space:pre-wrap;word-break:break-word;
+  }
+
+  /* ── 단계 목록 ── */
+  .steps{list-style:none;margin:2px 0 0;padding:0;counter-reset:s}
+  .steps li{
+    position:relative;padding-left:26px;margin-bottom:10px;
+    font-size:14px;line-height:1.66;color:#3A342C;letter-spacing:-.2px;
+  }
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:1px;
+    width:18px;height:18px;border-radius:50%;
+    background:#F4F0E8;border:1px solid #E6DFD2;color:#6F685D;
+    font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    line-height:1;
+  }
+
+  .steps li .os{display:block;margin-top:3px}
+  .sources li{margin-bottom:9px}
+  .src-meta{display:block;margin-top:1px;font-size:11.5px;line-height:1.5;color:#A8A093;letter-spacing:-.1px}
+  .ok{
+    margin:11px 0 2px;background:var(--teal-soft);border-radius:10px;padding:9px 11px;
+    font-size:13px;line-height:1.6;color:#0A4F42;letter-spacing:-.2px;
+  }
+  .ok b{color:#0A4F42}
+  .ok .tag{
+    display:inline-block;font-size:10.5px;font-weight:900;background:var(--teal);color:#fff;
+    border-radius:5px;padding:1.5px 6px;margin-right:5px;letter-spacing:-.1px;vertical-align:1px;
+  }
+  .note{
+    margin:10px 0 2px;background:#FBF8F2;border-left:3px solid #E6DFD2;border-radius:0 9px 9px 0;
+    padding:9px 11px;font-size:12.8px;line-height:1.62;color:#5F594F;letter-spacing:-.2px;
+  }
+
+  /* ── 준비물 표: 모바일에서는 행마다 3칸을 세로로 쌓아 390px 가로 넘침을 막는다 ── */
+  .tbl{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:13px;table-layout:fixed}
+  .tbl thead{display:none}
+  .tbl tr{display:block;border-top:1px solid var(--line);padding:10px 0}
+  .tbl tr:first-child{border-top:0;padding-top:2px}
+  .tbl td{display:block;padding:0;font-size:13px;line-height:1.6;color:#3A342C;letter-spacing:-.2px}
+  .tbl td[data-l="준비물"]{font-weight:700;color:var(--ink);font-size:13.6px;margin-bottom:3px}
+  .tbl td[data-l="왜 필요해요?"]{margin-bottom:4px}
+  .tbl td[data-l="왜 필요해요?"]::before{
+    content:"왜 ";font-weight:700;color:#A8A093;font-size:11.5px;
+  }
+  .tbl td[data-l="어디서 받아요?"]::before{
+    content:"받는 곳 ";font-weight:700;color:var(--teal-dark);font-size:11.5px;
+  }
+  .tbl td[data-l="어디서 받아요?"]{color:#4E483E;font-size:12.6px}
+
+  /* ── 측정 결과 막대 (숫자 비교 시각화) ── */
+  .measure{margin:14px 0 0 !important;line-height:1.45}
+  .measure b{display:block;font-size:14px;margin-bottom:2px}
+  .measure span{display:block;font-weight:400;color:#8A8277;font-size:11.8px;letter-spacing:-.2px}
+  .gain{list-style:none;margin:10px 0 0;padding:0}
+  .gain li{border-top:1px solid var(--line);padding:9px 0}
+  .gain li:first-child{border-top:0;padding-top:2px}
+  .gain .g-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .gain .g-cmd{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.25px;line-height:1.4}
+  .gain .g-cut{
+    flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--teal-dark);
+    background:var(--teal-soft);border-radius:6px;padding:2px 6px;letter-spacing:-.2px;
+  }
+  .gain .g-cut.low{color:#8A5A12;background:#FBEFD8}
+  .gain .g-num{margin-top:3px;font-size:11.8px;color:#6F685D;letter-spacing:-.2px}
+  .gain .g-num b{color:var(--ink);font-weight:900}
+  .gain .g-bar{margin-top:6px;height:6px;border-radius:999px;background:#F2EDE3;overflow:hidden}
+  .gain .g-bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+
+  /* ── 꼭 알아 둘 점 체크리스트 ── */
+  .checks{list-style:none;margin:0;padding:0}
+  .checks li{
+    position:relative;padding-left:22px;margin-bottom:11px;
+    font-size:13.6px;line-height:1.66;color:#3A342C;letter-spacing:-.2px;
+  }
+  .checks li:last-child{margin-bottom:0}
+  .checks li::before{
+    content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:3px;
+    background:var(--red-soft);border:1px solid #F0C9C1;
+  }
+
+  /* ── PDF 다운로드 카드 ── */
+  .pdf-card{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px;box-shadow:0 1px 2px rgba(35,30,20,.05),0 10px 24px rgba(35,30,20,.05);
+  }
+  .pdf-top{display:flex;align-items:center;gap:10px}
+  .pdf-badge{
+    flex:0 0 auto;width:40px;height:46px;border-radius:7px;background:var(--red);
+    color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.04em;
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;
+    position:relative;box-shadow:0 3px 8px rgba(224,69,46,.28);
+  }
+  .pdf-badge::before{
+    content:"";position:absolute;top:0;right:0;
+    border-width:0 11px 11px 0;border-style:solid;
+    border-color:transparent #FAF7F1 transparent transparent;
+  }
+  .pdf-tt{flex:1 1 auto;min-width:0}
+  .pdf-tt strong{display:block;font-size:14.8px;font-weight:900;letter-spacing:-.45px;line-height:1.35}
+  .pdf-tt span{display:block;margin-top:2px;font-size:11.8px;color:#8A8277;letter-spacing:-.2px}
+  .pdf-cta{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:13px;text-decoration:none;
+    background:var(--ink);color:#fff;border-radius:11px;
+    padding:12px 14px;font-size:14px;font-weight:900;letter-spacing:-.4px;
+    box-shadow:0 3px 10px rgba(33,30,26,.16);
+  }
+  .pdf-cta:active{transform:scale(.99)}
+  .pdf-cta svg{width:15px;height:15px}
+  .pdf-fine{margin:9px 2px 0;font-size:11.3px;line-height:1.55;color:#A8A093;letter-spacing:-.1px;text-align:center}
+
+  /* ── 푸터 ── */
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--line);text-align:center;
+  }
+  .foot-name{font-size:14px;font-weight:900;letter-spacing:-.4px}
+  .foot-name b{color:var(--teal-dark)}
+  .foot-desc{margin:5px auto 0;max-width:300px;font-size:11.5px;line-height:1.65;color:#8A8277;letter-spacing:-.2px}
+  .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:11px}
+  .foot-links a{
+    text-decoration:none;font-size:11.5px;font-weight:700;color:#5A544A;letter-spacing:-.2px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+  }
+  .foot-copy{margin-top:14px;font-size:10.5px;color:#B3ABA0;line-height:1.7;letter-spacing:-.1px}
+
+  /* ── 토스트 ── */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    background:#211E1A;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
+    padding:9px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(33,30,26,.28);
+    opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;
+    white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:520px){
+    body{font-size:15.5px}
+    .page{padding:0 22px 56px}
+    h1{font-size:33px}
+  }
+  /* 인쇄로 뽑아도 깨지지 않게 */
+  @media print{
+    body{background:#fff}
+    .topbar .back,.pdf-card,#toast{display:none}
+    .card,.cmp,.toc{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="topbar">
+    <a class="back" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>전체 가이드</a>
+    <span class="num-badge">#47 · 12월 17일</span>
+  </nav>
+  <header class="hero">
+    <div class="eyebrow"><i></i>수익·마케팅</div>
+    <h1>네이버 블로그 초안<br>메모 7줄로 쓰게 하는 부탁</h1>
+    <p class="sub">클로드한테 블로그 글을 처음부터 맡기지 않고, 가게 메모 7줄과 사진 3장을 주고 문장마다 몇 번 메모에서 왔는지 번호를 달게 해서, 내 얘기가 들어간 초안을 받고 검사하는 법</p>
+    <p class="lede">메모 없이 "소식 글 써 줘"만 보내면 <b>채울 빈칸이 16개, 가게 주인이 겪은 얘기는 0줄</b>인 글이 나왔어요. 12월 14일 예시 꽃집 메모 7줄과 사진 3장을 주고 <b>문장마다 메모 번호를 달아 달라고</b> 하니, 문장 33개 중 22개에 메모 번호가 달리고 나머지 11개는 [확인 필요]·[메모 밖]으로 표시됐어요. 메모 7줄이 다 들어갔고, 메모에 없는 숫자는 0개였어요. 네이버는 AI를 썼다는 것만으로 무조건 감점하지 않는다고 답했고, 글쓰기 원칙 첫 번째로 직접 겪은 경험을 꼽았어요.</p>
+    <div class="pills"><span class="pill"><b>7/7</b> 메모 다 들어감</span><span class="pill"><b>0</b> 메모에 없는 숫자</span><span class="pill"><b>12/14</b> 직접 돌린 결과</span></div>
+    <div class="hero-meta"><span>2026년 12월 14일 확인</span><span class="dot">·</span><span>클로드 코드(유료, 프로 요금제부터) + 가게 메모와 사진이 든 폴더 · 따로 설치할 도구 없음</span><span class="dot">·</span><span>네이버 기준은 네이버 검색 공식 블로그 글(12/14 확인) · 실제 블로그에 올려 검색 노출을 본 건 아니에요</span></div>
+  </header>
+  
+  <nav class="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#s0"><span class="i">0</span><span class="t">네이버 기준</span><span class="c">개요</span></a></li><li><a href="#s1"><span class="i">1</span><span class="t">1단계 재료</span><span class="c">메모·사진</span></a></li><li><a href="#s2"><span class="i">2</span><span class="t">2단계 부탁</span><span class="c">한 문단</span></a></li><li><a href="#s3"><span class="i">3</span><span class="t">3단계 검사</span><span class="c">번호·숫자</span></a></li><li><a href="#s4"><span class="i">4</span><span class="t">4단계 올리기</span><span class="c">직접 발행</span></a></li><li><a href="#s5"><span class="i">5</span><span class="t">실제 결과</span><span class="c">7/7</span></a></li><li><a href="#s6"><span class="i">6</span><span class="t">꼭 알아 둘 점</span><span class="c">주의</span></a></li></ol></nav>
+  <div class="block-title"><span>STEP 00</span> 먼저 이것만</div><article class="card" id="s0"><div class="card-h"><span class="n">0</span><h2>네이버가 AI 글을 보는 법</h2></div><p>네이버 검색 공식 블로그의 'AI 시대에 사용자의 선택을 받는 콘텐츠 작성 가이드'(2026년 5월 26일)에 이렇게 나와요. 12월 14일에 확인했어요.</p><ul><li>자주 묻는 질문 7 'AI로 작성한 글의 경우 AI 브리핑에 잘 인용되지 않나요?'의 답: <b>"AI 도구를 사용했다고 해서 무조건 패널티를 받지는 않습니다."</b></li><li>콘텐츠 작성 5가지 원칙 중 첫 번째가 <b>직접 경험한 지식</b>이에요. "본인이 직접 겪은 구체적 사례, 문제 해결 과정, 실패했던 경험, 상세한 사용 후기 등을 생생하게 작성해 주세요."</li><li>나머지 원칙은 일관된 주제, 거짓 없는 진정성, 읽기 쉬운 구조, 최신성 유지예요.</li><li>같은 블로그의 '웹 콘텐츠 스팸 사례' 안내(2026년 7월 6일)는 <b>자동화 프로그램을 통한 게시글 대량 등록</b>과, 같은 틀로 문장만 바꾼 글을 대량 발행하는 걸 스팸 사례로 들어요. AI 활용 여부만으로는 판단하지 않는다고도 적혀 있어요.</li></ul><div class="note">그래서 클로드한테는 <b>내 메모로 초안만</b> 맡기고, 내가 겪은 일은 메모에 꼭 넣고, 발행은 내 손으로 해요.</div></article><div class="block-title"><span>STEP 01</span> 1단계</div><article class="card" id="s1"><div class="card-h"><span class="n">1</span><h2>메모와 사진 폴더 만들기</h2></div><ol class="steps"><li>새 폴더를 하나 만들고, 그 안에 <b>photos</b> 폴더를 만들어 이번 글에 넣을 사진을 넣어요. 예시는 3장이에요.</li><li>같은 폴더에 <b>memo.txt</b>를 만들고 이번 주 소식을 한 줄씩 적어요. 날짜·시간·가격 같은 숫자는 여기에만 적어요.</li><li><b>내가 겪은 일</b>을 한두 줄 꼭 넣어요. 손님이 물어본 것, 실수한 일 같은 거요. 이게 없으면 클로드가 내 얘기를 쓸 수 없어요.</li></ol><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>memo.txt (예시, 가상의 꽃집)</span><button class="copy-btn" type="button" data-copy="p-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-1">이번 주 들어온 꽃: 튤립(빨강·노랑·흰색), 장미
+크리스마스 리스 만들기 클래스 12/19(토) 오후 2시, 4명까지, 재료비 포함 45,000원
+리스는 편백·솔방울·말린 오렌지로 만들고, 실내에서 2~3주 가요
+손님이 물어본 것: 꽃다발 오래 두는 법 → 줄기 끝을 사선으로 1cm 자르고 물은 매일 갈기
+지난주 실수: 튤립을 난로 옆에 뒀더니 하루 만에 다 피어 버림. 튤립은 서늘한 곳에
+12/24~25 꽃다발은 예약만 받아요, 12/22까지
+가게 뒤에 주차 2대</pre></div><div class="note">메모는 문장이 아니어도 돼요. 메모 한 줄이 초안의 [m1], [m2] 번호가 돼요.</div></article><div class="block-title"><span>STEP 02</span> 2단계</div><article class="card" id="s2"><div class="card-h"><span class="n">2</span><h2>초안 부탁하기</h2></div><ol class="steps"><li>그 폴더에서 클로드 코드를 열어요.</li><li>아래 문단을 그대로 붙여 넣어요. 12월 14일에 쓴 문장이에요.</li></ol><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에 붙여 넣기: 블로그 초안</span><button class="copy-btn" type="button" data-copy="p-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-2">memo.txt 메모 일곱 줄이랑 photos 사진 세 장으로 네이버 블로그 글 초안 써 줘.
+- 메모에 없는 사실(가격·날짜·시간·효과)은 쓰지 마. 모자란 정보는 [확인 필요: 무엇]으로 남겨.
+- 문장 끝마다 어느 메모 줄에서 왔는지 [m1]처럼 번호 달아 줘. (올리기 전에 내가 지울 거야)
+- 제목 3안, 소제목, 사진 넣을 자리와 그 사진을 설명하는 한 줄, 태그 10개.
+- 내가 겪은 일(손님 질문, 실수한 일)은 내 말투로 살려 줘.
+- 발행은 내가 직접 할게. 자동 발행·자동 로그인은 하지 마.
+결과는 draft.md로 저장해 줘.</pre></div><div class="ok"><span class="tag">핵심</span>끝나면 draft.md에 제목 3안, 소제목, 사진 자리와 설명, 태그 10개가 들어간 초안이 생겨요. 메모에서 온 문장 끝마다 [m1]~[m7] 같은 번호가, 모자란 정보 자리에는 [확인 필요]가 달려 있어요.</div></article><div class="block-title"><span>STEP 03</span> 3단계</div><article class="card" id="s3"><div class="card-h"><span class="n">3</span><h2>번호로 초안 검사하기</h2></div><p>번호가 달려 있으면 <b>지어낸 문장</b>을 쉽게 찾을 수 있어요. 세 가지만 봐요.</p><ul><li><b>번호 없는 문장</b>: 어디서 왔는지 모르는 문장이에요. 인사처럼 괜찮은 것만 남겨요.</li><li><b>메모에 없는 숫자</b>: 날짜·시간·가격이 메모와 하나씩 같은지 봐요. 하나라도 다르면 고쳐요.</li><li><b>[확인 필요]</b>: 메모에 없어서 비워 둔 곳이에요. 채우거나 그 줄을 지워요.</li></ul><div class="prompt"><div class="prompt-h"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7"/><path d="M16 5l5 7-5 7"/></svg>클로드 코드에: 초안 검사</span><button class="copy-btn" type="button" data-copy="p-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.6"/><path d="M15 5.4H5.6A1.6 1.6 0 0 0 4 7v9.4"/></svg><span class="copy-label">복사</span></button></div><pre id="p-3">draft.md를 memo.txt와 대조해서 알려 줘.
+1. 메모 번호([m1]~[m7])가 없는 문장 목록
+2. 초안에 나온 숫자(날짜·시간·가격·개수)마다 몇 번 메모에 있는지, 메모에 없는 숫자 목록
+3. [확인 필요] 개수와 각각 무엇이 필요한지
+4. 초안에 안 쓰인 메모 줄
+고치지는 말고 목록만 보여 줘.</pre></div><div class="note">12월 14일에는 이 네 가지를 짧은 검사 스크립트로 셌어요. 위 문장은 같은 검사를 클로드 코드에 말로 맡기는 문장이에요(이 문장 그대로는 돌려 보지 않았어요).</div></article><div class="block-title"><span>STEP 04</span> 4단계</div><article class="card" id="s4"><div class="card-h"><span class="n">4</span><h2>다듬고 직접 올리기</h2></div><ol class="steps"><li>[확인 필요]를 내 정보로 채우거나, 쓸 수 없으면 그 줄을 지워요.</li><li><b>[m1] 같은 번호와 [사진1], [메모 밖] 표시를 모두 지워요.</b> 번호가 남은 채로 올리면 안 돼요.</li><li>사진이 메모와 맞는지 봐요. 예시에선 초안이 '사진에는 분홍 튤립이 많이 보여요'라고 짚었어요(메모는 빨강·노랑·흰색).</li><li>네이버 블로그 글쓰기 화면에 내가 직접 붙여 넣고, 사진을 넣고, 발행해요.</li></ol><div class="note">발행 화면 사용법은 이번에 확인하지 않았어요. 이 가이드는 <b>올릴 초안을 만들고 검사하는 쪽</b>까지예요.</div></article><div class="block-title"><span>STEP 05</span> 12월 14일에 돌려 본 것</div><article class="card" id="s5"><div class="card-h"><span class="n">5</span><h2>실제 결과</h2></div><p>예시 꽃집(실제 가게 아님), 메모 7줄, 사진 3장(StockSnap CC0)으로 나온 그대로예요. 비교로 메모 없이 "크리스마스 소식 글 써 줘"만 보낸 결과도 같이 셌어요.</p><ul><li><b>메모 없이 부탁</b>: 채울 빈칸 16개, 메모에 없는 소제목 2개(포인세티아, 테이블 센터피스), 가게 주인이 겪은 얘기 0줄</li><li><b>메모 7줄 + 사진 3장으로 부탁</b>: 제목 3안, 소제목 6개, 사진 자리 3곳, 태그 10개, 문장 33개</li><li><b>출처 표시</b>: 문장 33개 모두 표시가 붙음. 메모 번호 22개, [확인 필요]만 있는 줄 9개(가격·주소·영업시간 등), 인사 [메모 밖] 2개. 표시 없는 문장 0개</li><li><b>메모 7줄 중 7줄 사용</b>: 튤립을 난로 옆에 뒀다가 하루 만에 다 핀 실수, 손님이 물어본 꽃다발 오래 두는 법까지</li><li><b>초안 속 숫자 9개</b>(12/19(토), 오후 2시, 4명, 45,000원, 2~3주, 1cm, 12/24~25, 12/22, 2대) 모두 메모에 있음. <b>메모에 없는 숫자 0</b></li><li><b>[확인 필요] 20곳</b>: 가게 이름, 신청 방법, 꽃다발 가격처럼 메모에 없는 것</li><li><b>사진과 메모가 다른 곳 2군데</b>를 초안이 스스로 적음: 튤립 사진의 분홍 튤립, 리스 사진의 동그란 잎과 빨간 열매</li></ul><div class="ok"><span class="tag">핵심</span>내가 겪은 일을 메모에 한 줄 넣어 두니, 초안에 '저처럼 난로 옆에 두시면 안 돼요' 같은 내 말투 문장이 들어갔어요.</div></article><div class="block-title"><span>STEP 06</span> 주의</div><article class="card" id="s6"><div class="card-h"><span class="n">6</span><h2>꼭 알아 둘 점</h2></div><ul class="checks"><li><b>'무조건 감점은 아니다'는 네이버 검색 공식 블로그의 자주 묻는 질문 답이에요.</b> 검색에 잘 나온다는 약속은 아니고, 이번엔 실제 블로그에 올려 보지 않아서 노출 결과는 확인하지 못했어요.</li><li><b>자동 발행·자동 로그인은 시키지 마세요.</b> 스팸 사례 안내에 자동화 프로그램을 통한 게시글 대량 등록이 들어 있어요. 부탁 문장 마지막 줄이 그 이유예요.</li><li><b>같은 틀로 문장만 바꾼 글을 여러 개 찍어 내지 마세요.</b> 같은 안내의 '저품질 콘텐츠 대량 생성' 사례예요.</li><li><b>올리기 전에 [m1] 번호와 [확인 필요]를 꼭 지우거나 채우세요.</b></li><li>영상과 이 가이드의 꽃집·메모·가격은 <b>설명용 예시</b>예요. 사진은 StockSnap(CC0)이고, 내 블로그에는 <b>내가 찍은 가게 사진</b>을 쓰세요.</li><li>이번엔 클로드 코드로만 해 봤어요. 클로드 코드는 <b>프로 요금제(월 결제 20달러)부터</b>예요(12/13 요금제 페이지 확인).</li></ul></article>
+  <article class="card" id="src"><div class="card-h"><span class="n">↗</span><h2>출처</h2></div>
+    <ul class="sources"><li><a href="https://blog.naver.com/naver_search/224296857688" target="_blank" rel="noopener">네이버 검색: AI 시대에 사용자의 선택을 받는 콘텐츠 작성 가이드</a><span class="src-meta">2026년 5월 26일 글. 콘텐츠 작성 5가지 원칙, 자주 묻는 질문 7. 2026년 12월 14일 확인</span></li><li><a href="https://blog.naver.com/naver_search/224335446939" target="_blank" rel="noopener">네이버 검색: 알아두면 도움이 되는 '웹 콘텐츠 스팸 사례' 안내</a><span class="src-meta">2026년 7월 6일 글. 저품질 콘텐츠 대량 생성, 자동화 프로그램을 통한 게시글 대량 등록. 2026년 12월 14일 확인</span></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude 요금제</a><span class="src-meta">2026년 12월 13일 확인(클로드 코드는 프로 요금제부터)</span></li><li><a href="https://stocksnap.io/photo/tulips-flowers-U5LYW9UWS0" target="_blank" rel="noopener">사진 출처</a><span class="src-meta">튤립·리스·장미 사진 3장 모두 StockSnap(CC0)</span></li></ul>
+    <div class="note">초안 만들기와 번호·숫자 대조는 12월 14일 클로드 코드에서 예시 꽃집(가상의 가게, 실제 가게 아님)으로 실제로 돌린 결과예요. 영상 끝 화면 검색 결과는 설명용 그림이에요.</div>
+  </article>
+  <section class="pdf-card">
+    <div class="pdf-top"><div class="pdf-badge">PDF</div><div class="pdf-tt"><strong>이 가이드 PDF로 다운받기</strong><span>A4 4쪽 · 저장해 두고 따라 하세요</span></div></div>
+    <a class="pdf-cta" href="guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8v10.4"/><path d="M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.6 19.4h14.8"/></svg>다운받기</a>
+    <p class="pdf-fine">인쇄해서 책상에 두고 봐도 되게 만들었어요. 폰에서 열어도 글씨가 깨지지 않아요.</p>
+  </section>
+  <footer>
+    <div class="foot-name"><b>@ai.onepage</b></div>
+    <p class="foot-desc">누구나 따라 하는 AI 툴 사용법. 보고 바로 따라만 하면 돼요. 새 가이드는 인스타와 허브에 올라와요.</p>
+    <div class="foot-links"><a href="../../">전체 가이드 허브</a><a href="https://instagram.com/ai.onepage" target="_blank" rel="noopener">인스타 @ai.onepage</a></div>
+    <p class="foot-copy">#47 · 네이버 블로그 초안, 메모 7줄로 쓰게 하는 부탁 · 12월 17일<br>네이버 검색 공식 블로그의 콘텐츠 작성 가이드(2026.5.26)와 웹 콘텐츠 스팸 사례 안내(2026.7.6)를 2026년 12월 14일에, claude.com/pricing을 12월 13일에 확인하고, 12월 14일 예시 꽃집(가상의 가게)으로 직접 돌린 결과로 썼어요.</p>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite">복사됐어요 ✓</div>
+
+<script>
+/* 복사 버튼: navigator.clipboard → 실패하면 textarea + execCommand (인스타 인앱 웹뷰 대응).
+   이 스크립트는 손대지 않는다. 버튼은 .copy-btn, 대상은 data-copy="pre의 id". */
+(function(){
+  var timers = new WeakMap();
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); },
+        function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById(btn.getAttribute('data-copy'));
+      if (!box) return;
+      var text = box.innerText.replace(/\u00a0/g, ' ').trim();
+      var label = btn.querySelector('.copy-label');
+      copyText(text, function(ok){
+        if (ok) {
+          btn.classList.add('done');
+          if (label) label.textContent = '복사됨 ✓';
+        }
+        showToast(ok ? '복사됐어요 ✓' : '복사하지 못했어요');
+        clearTimeout(timers.get(btn));
+        timers.set(btn, setTimeout(function(){
+          btn.classList.remove('done');
+          if (label) label.textContent = '복사';
+        }, 2200));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
